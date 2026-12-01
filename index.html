@@ -1,99 +1,103 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eeeae7">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2b0be">
 <title>postella — tú decides</title>
 <style>
 @font-face{font-family:Bagel;src:url("BagelFatOne-Regular.ttf") format("truetype");font-display:swap}
 @font-face{font-family:Fredoka;src:url("Fredoka-Regular.ttf") format("truetype");font-display:swap}
-:root{--pink:#f2b0be;--paper:#eeeae7;--cafe:#ad8875;--ink:#211b19;--red:#ed5c62;--ease:cubic-bezier(.16,1,.3,1)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--paper)}body{margin:0;color:var(--ink);background:var(--paper);font-family:Fredoka,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}img{display:block;max-width:100%}.fat{font-family:Bagel,Impact,sans-serif;font-weight:400;letter-spacing:-.065em;line-height:.77}
-.topbar{height:66px;position:absolute;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:9px 16px;background:var(--paper)}
-.logo-wrap{display:flex;align-items:center;background:var(--paper);height:48px;width:132px;padding:4px 8px;border-radius:4px}.logo{width:100%;height:100%;object-fit:contain}
-.top-cta{background:var(--ink);color:var(--paper);border:0;border-radius:100px;padding:12px 17px;font-size:14px}
-.hero{min-height:100svh;min-height:100vh;position:relative;overflow:hidden;background:var(--pink);padding:94px 15px 20px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 42px,#211b1909 43px),repeating-linear-gradient(90deg,transparent 0 42px,#211b1909 43px);mask-image:linear-gradient(#000,transparent 90%)}
-.hero:after{content:"";position:absolute;width:130vw;height:130vw;left:-42vw;top:24%;border:1px solid #211b1922;border-radius:50%;box-shadow:0 0 0 24px #211b1908,0 0 0 55px #211b1908,0 0 0 95px #211b1908;z-index:-1}
-.hero-head{font-size:clamp(83px,20vw,190px);margin:auto 0 0;position:relative;z-index:3}
-.hero-head span{display:block}.hero-head .second{color:var(--paper);-webkit-text-stroke:1px var(--ink);padding-left:10vw}.hero-head .third{padding-left:2vw}
-.mascot{position:absolute;width:48vw;max-width:300px;right:-2%;top:20%;z-index:4;filter:drop-shadow(8px 12px 0 #211b1920);animation:float 4.8s ease-in-out infinite;touch-action:none;cursor:grab}
-.mascot img{width:100%;pointer-events:none}.mascot:active{cursor:grabbing}
-.burst{position:absolute;width:100px;height:100px;right:5%;top:57%;background:var(--cafe);clip-path:polygon(50% 0,61% 34%,95% 15%,72% 48%,100% 65%,65% 67%,72% 100%,48% 76%,22% 100%,30% 66%,0 58%,31% 45%,12% 15%,42% 34%);animation:spin 24s linear infinite}
-.hero-action{position:relative;z-index:6;margin-top:30px;display:flex;align-items:center;gap:12px}
-.go{flex:1;min-height:68px;display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:var(--paper);padding:15px 19px;font-size:17px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--paper);transition:transform .25s var(--ease),box-shadow .25s}
-.go b{font:36px/1 Bagel}.go:active{transform:translate(5px,5px);box-shadow:1px 1px 0 var(--paper)}
-.round-stamp{width:68px;height:68px;flex-shrink:0;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:33px;background:var(--paper);animation:spin 18s linear infinite}
-.hero-foot{font-size:13px;margin:17px 0 0;position:relative;z-index:5}
-.marquee{background:var(--ink);color:var(--paper);padding:15px 0 13px;overflow:hidden;transform:rotate(-2deg) scale(1.04);position:relative;z-index:8;border-block:2px solid var(--pink)}
-.marquee-track{display:flex;gap:26px;width:max-content;white-space:nowrap;font:clamp(31px,8vw,60px)/.9 Bagel;animation:marquee 18s linear infinite}
-.marquee-track i{font-style:normal;color:var(--pink)}
-.manifesto{position:relative;padding:100px 16px 86px;background:var(--paper);overflow:hidden}
-.manifesto h2{font-size:clamp(70px,17vw,190px);margin:0;position:relative;z-index:2}
-.manifesto h2 .pink{color:var(--pink);-webkit-text-stroke:1px var(--ink)}
-.manifesto h2 .brown{color:var(--cafe);padding-left:12vw}
-.big-heart{position:absolute;width:190px;height:190px;right:-70px;bottom:2%;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-size:90px;transform:rotate(15deg)}
-.postcard-scene{background:var(--cafe);min-height:600px;padding:70px 16px 85px;position:relative;overflow:hidden}
-.postcard-scene:before{content:"";position:absolute;width:130vw;height:130vw;border:1px solid #eeeae74d;border-radius:50%;left:-70vw;top:4%;box-shadow:0 0 0 35px #eeeae70c,0 0 0 70px #eeeae70c}
-.postcard-title{font-size:clamp(66px,16vw,170px);color:var(--paper);margin:0;position:relative;z-index:2}
-.postcard{width:min(88%,410px);aspect-ratio:1.22/1;background:var(--paper);margin:36px auto 0;position:relative;transform:rotate(-5deg);box-shadow:12px 16px 0 #211b1926;transition:transform .7s var(--ease);z-index:3;cursor:pointer;overflow:hidden}
-.postcard:before{content:"";position:absolute;inset:13px;border:1px solid var(--cafe)}
-.postcard:after{content:"";position:absolute;right:24px;top:23px;width:65px;height:78px;border:4px dashed var(--red);background:var(--pink);transform:rotate(7deg)}
-.postcard-word{position:absolute;left:8%;bottom:10%;font:clamp(55px,13vw,100px)/.76 Bagel;letter-spacing:-.07em;color:var(--pink);text-shadow:2px 2px var(--ink);z-index:2}
-.postcard-heart{position:absolute;right:16%;bottom:17%;font-size:70px;z-index:2;transform:rotate(12deg)}
-.postcard.open{transform:rotate(0) scale(1.04)}
-.postcard-hint{text-align:center;color:var(--paper);font:clamp(27px,7vw,46px)/.9 Bagel;margin:28px 0 0;position:relative;z-index:2}
-.question{background:var(--pink);padding:88px 16px 100px;position:relative;overflow:hidden}
-.question h2{font-size:clamp(76px,19vw,200px);margin:0;position:relative;z-index:2}
-.question h2 span{display:block}.question h2 .line2{padding-left:9vw;color:var(--paper);-webkit-text-stroke:1px var(--ink)}
-.question-cta{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:var(--paper);padding:18px 20px;margin-top:35px;min-height:78px;font-size:20px;position:relative;z-index:3;box-shadow:7px 7px 0 var(--paper)}
-.question-cta b{font:43px/1 Bagel}
-.question-mascot{position:absolute;width:44vw;max-width:260px;right:-9%;bottom:4%;transform:rotate(-15deg);z-index:1;opacity:.92;pointer-events:none}
-.footer{background:var(--ink);color:var(--paper);padding:28px 16px 34px;display:flex;justify-content:space-between;align-items:center}
-.footer img{width:125px;filter:brightness(0) invert(1)}.footer-heart{font-size:28px}
-.progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--red);z-index:50}
-.reveal{opacity:0;transform:translateY(38px) rotate(1deg);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.visible{opacity:1;transform:none}
-@keyframes float{0%,100%{transform:translateY(0) rotate(7deg)}50%{transform:translateY(-18px) rotate(-2deg)}}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes marquee{to{transform:translateX(-50%)}}
-@media(min-width:700px){.topbar{padding:10px 4vw;height:80px}.logo-wrap{width:170px;height:58px}.top-cta{font-size:17px;padding:15px 23px}.hero{padding:120px 6vw 35px;min-height:900px}.hero-head{font-size:clamp(180px,20vw,300px)}.mascot{width:32vw;max-width:440px;right:8%;top:15%}.burst{width:150px;height:150px;right:20%;top:60%}.go{max-width:600px;min-height:85px;font-size:23px}.round-stamp{width:85px;height:85px}.hero-foot{font-size:17px}.manifesto{padding:150px 7vw}.manifesto h2{font-size:clamp(160px,17vw,260px)}.postcard-scene{padding:130px 7vw;min-height:850px}.postcard-title{font-size:190px}.postcard{width:470px;margin:55px auto}.postcard-hint{font-size:48px}.question{padding:140px 7vw}.question h2{font-size:clamp(180px,19vw,290px)}.question-cta{max-width:700px;font-size:25px;padding:22px 26px}.question-mascot{width:28vw;right:5%;bottom:-3%}.footer{padding:38px 7vw}.footer img{width:160px}}
-@media(max-height:700px) and (max-width:699px){.hero{min-height:700px}.hero-head{font-size:18vw}.mascot{top:18%;width:43vw}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+:root{--pink:#f2b0be;--paper:#eeeae7;--cafe:#ad8875;--ink:#201916;--red:#df6671;--shadow:rgba(32,25,22,.18);--ease:cubic-bezier(.2,.85,.25,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--pink)}body{margin:0;background:var(--pink);color:var(--ink);font-family:Fredoka,Arial,sans-serif;overflow-x:hidden}button,a{font:inherit;color:inherit}a{text-decoration:none}button{border:0;cursor:pointer}img{display:block;max-width:100%}.fat{font-family:Bagel,Impact,sans-serif;font-weight:400;letter-spacing:-.07em;line-height:.78}
+.noise{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+header{height:66px;position:absolute;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+.brand-plate{height:46px;width:128px;background:var(--paper);display:grid;place-items:center;padding:5px 8px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg)}.brand-plate img{width:100%;height:100%;object-fit:contain}
+.header-link{background:var(--ink);color:var(--paper);padding:11px 15px;border-radius:99px;font-size:14px}
+.screen{min-height:100svh;position:relative;overflow:hidden}
+.intro{background:var(--pink);padding:88px 14px 20px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.intro:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 28px,#2019160a 29px),repeating-linear-gradient(0deg,transparent 0 28px,#2019160a 29px);mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.intro-title{font-size:clamp(94px,23vw,230px);margin:0;position:relative;z-index:2;line-height:.7}
+.intro-title span{display:block}.intro-title .outline{color:var(--paper);-webkit-text-stroke:1.5px var(--ink);padding-left:12vw}
+.intro-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative;z-index:3}
+.intro-bottom p{font-size:19px;line-height:1.05;max-width:190px;margin:0}
+.scroll-mark{width:66px;height:66px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:34px;animation:bob 1.8s ease-in-out infinite}
+.envelope-scene{min-height:100svh;background:var(--paper);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:75px 14px 34px;perspective:1200px}
+.section-title{font-size:clamp(58px,15vw,120px);text-align:center;line-height:.78;margin:0 0 32px;position:relative;z-index:2}
+.envelope-wrap{width:min(88vw,440px);aspect-ratio:1.32;position:relative;filter:drop-shadow(12px 18px 0 var(--shadow));transform:rotate(-3deg);transition:transform .7s var(--ease);cursor:pointer;touch-action:manipulation}
+.envelope-wrap:active{transform:rotate(0) scale(.98)}
+.envelope-back{position:absolute;inset:0;background:#d9c8bd;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.letter{position:absolute;left:8%;right:8%;top:5%;height:90%;background:#fffaf4;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;transform:translateY(17%);transition:transform 1s var(--ease);z-index:2;box-shadow:0 0 0 1px #ad887544}
+.letter-word{font:clamp(43px,12vw,76px)/.8 Bagel;letter-spacing:-.06em;color:var(--pink);text-shadow:2px 2px var(--ink)}
+.envelope-front{position:absolute;inset:0;background:#e8dcd3;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:4}
+.envelope-flap{position:absolute;inset:0;background:#c9a995;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .9s var(--ease);z-index:5;backface-visibility:hidden}
+.seal{position:absolute;z-index:6;left:50%;top:55%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--pink);border:2px solid var(--ink);display:grid;place-items:center;font-size:42px;box-shadow:3px 4px 0 var(--ink);transition:opacity .4s,transform .5s}
+.envelope-wrap.open .envelope-flap{transform:rotateX(180deg);z-index:1}.envelope-wrap.open .letter{transform:translateY(-28%);transition-delay:.25s}.envelope-wrap.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+.tap-copy{font:clamp(27px,7vw,43px)/.9 Bagel;text-align:center;margin:36px 0 0;letter-spacing:-.04em}
+.tap-copy span{color:var(--cafe)}
+.choice-scene{background:var(--cafe);padding:82px 14px 90px;min-height:100svh;position:relative;overflow:hidden}
+.choice-scene:before{content:"";position:absolute;width:120vw;height:120vw;border:1px solid #eeeae755;border-radius:50%;left:-70vw;top:10%;box-shadow:0 0 0 35px #eeeae711,0 0 0 75px #eeeae711}
+.choice-title{font-size:clamp(72px,18vw,180px);color:var(--paper);margin:0;position:relative;z-index:2}
+.choice-sub{font-size:19px;margin:16px 0 30px;position:relative;z-index:2}
+.stamps{display:grid;grid-template-columns:1fr 1fr;gap:13px;position:relative;z-index:3}
+.stamp{aspect-ratio:1;background:var(--paper);position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:13px;transform:rotate(var(--rot));transition:transform .35s var(--ease),background .35s;box-shadow:7px 8px 0 var(--shadow);overflow:hidden}
+.stamp:before{content:"";position:absolute;inset:8px;border:1px dashed var(--cafe);pointer-events:none}
+.stamp strong{font:clamp(31px,8vw,60px)/.82 Bagel;letter-spacing:-.06em;position:relative;z-index:2}
+.stamp em{position:absolute;font-style:normal;font-size:35px;bottom:12px;right:15px}
+.stamp.selected{background:var(--pink);transform:rotate(0) scale(1.05);box-shadow:0 0 0 4px var(--ink),9px 10px 0 var(--shadow)}
+.stamp.selected:after{content:"✓";position:absolute;top:12px;right:15px;font-size:28px;background:var(--ink);color:var(--paper);width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.choice-note{font-size:14px;color:var(--paper);margin:25px 0 0;position:relative;z-index:2}
+.final-scene{min-height:100svh;background:var(--pink);padding:85px 14px 30px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.final-scene:before{content:"";position:absolute;width:140vw;height:140vw;right:-95vw;top:0;border:1px solid #20191633;border-radius:50%;box-shadow:0 0 0 30px #20191609,0 0 0 65px #20191609}
+.final-title{font-size:clamp(96px,25vw,250px);margin:0;position:relative;z-index:2}.final-title span{display:block}.final-title .outline{color:var(--paper);-webkit-text-stroke:1.5px var(--ink);padding-left:9vw}
+.final-mascot{width:43vw;max-width:240px;position:absolute;right:-4%;top:38%;z-index:1;animation:float 4s ease-in-out infinite;filter:drop-shadow(7px 8px 0 #20191620)}
+.final-link{position:relative;z-index:4;background:var(--ink);color:var(--paper);padding:20px 19px;display:flex;align-items:center;justify-content:space-between;box-shadow:7px 7px 0 var(--paper);font-size:20px;min-height:78px}
+.final-link b{font:48px/1 Bagel}
+.footer{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:24px 16px}.footer img{width:125px;filter:brightness(0) invert(1)}.footer span{font-size:28px}
+.progress{position:fixed;top:0;left:0;height:4px;background:var(--red);z-index:60;width:0}
+.pop{animation:pop .75s var(--ease) both}.rise{animation:rise .9s var(--ease) both}.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.on{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(55px) rotate(2deg)}to{opacity:1;transform:none}}@keyframes pop{0%{transform:scale(.7) rotate(-5deg);opacity:0}70%{transform:scale(1.04) rotate(1deg)}100%{transform:scale(1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-15px) rotate(3deg)}}
+@media(min-width:720px){header{padding:14px 4vw;height:82px}.brand-plate{width:170px;height:58px}.header-link{font-size:17px;padding:14px 22px}.intro{padding:125px 6vw 45px}.intro-title{font-size:clamp(190px,24vw,340px)}.intro-bottom p{font-size:24px;max-width:270px}.scroll-mark{width:82px;height:82px}.envelope-scene{padding:100px 5vw}.section-title{font-size:clamp(100px,11vw,160px)}.envelope-wrap{width:480px}.tap-copy{font-size:48px}.choice-scene{padding:120px 7vw}.choice-title{font-size:clamp(150px,17vw,250px)}.choice-sub{font-size:23px}.stamps{grid-template-columns:repeat(4,1fr);gap:22px}.stamp strong{font-size:clamp(40px,5vw,75px)}.final-scene{padding:120px 6vw 45px}.final-title{font-size:clamp(200px,24vw,340px)}.final-mascot{width:25vw;max-width:370px;right:13%;top:30%}.final-link{max-width:650px;font-size:25px;padding:24px 28px}.footer{padding:35px 6vw}.footer img{width:160px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style></head>
 <body>
-<div class="progress" id="progress"></div>
-<header class="topbar"><a class="logo-wrap" href="#inicio"><img class="logo" src="postella-logo.png" alt="postella"></a><a class="top-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener">ir al cuestionario ↗</a></header>
+<div class="noise"></div><div class="progress" id="progress"></div>
+<header><a class="brand-plate" href="#inicio"><img src="postella-logo.png" alt="postella"></a><a class="header-link" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener">cuestionario ↗</a></header>
 <main id="inicio">
-<section class="hero">
-<h1 class="hero-head fat"><span>tú</span><span class="second">lo</span><span class="third">decides.</span></h1>
-<div class="mascot" id="mascot"><img src="mascota-postella.png" alt="mascota de postella"></div><div class="burst"></div>
-<div class="hero-action"><a class="go" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>entra. opina. decide.</span><b>↗</b></a><div class="round-stamp">💌</div></div>
-<p class="hero-foot">postella se hace contigo.</p>
+<section class="screen intro">
+<h1 class="intro-title fat"><span class="rise">una</span><span class="outline rise" style="animation-delay:.12s">carta</span><span class="rise" style="animation-delay:.24s">para</span><span class="outline rise" style="animation-delay:.36s">ti.</span></h1>
+<div class="intro-bottom"><p>abre. descubre.<br>déjate llevar.</p><a class="scroll-mark" href="#sobre" aria-label="bajar">↓</a></div>
 </section>
-<div class="marquee"><div class="marquee-track"><span>tu voz mueve postella</span><i>💌</i><span>tu voz mueve postella</span><i>💌</i><span>tu voz mueve postella</span><i>💌</i><span>tu voz mueve postella</span><i>💌</i></div></div>
-<section class="manifesto">
-<h2 class="fat reveal">no es<br>nuestra.<br><span class="pink">es tuya.</span><br><span class="brown">también.</span></h2><div class="big-heart">♡</div>
+<section class="screen envelope-scene" id="sobre">
+<h2 class="section-title fat reveal">tienes<br>correo.</h2>
+<div class="envelope-wrap pop" id="envelope" role="button" tabindex="0" aria-label="abrir sobre">
+<div class="envelope-back"></div><div class="letter"><div class="letter-word">hola,<br>qué bueno<br>verte.</div></div><div class="envelope-front"></div><div class="envelope-flap"></div><div class="seal">💌</div>
+</div>
+<p class="tap-copy">toca para <span>abrir.</span></p>
 </section>
-<section class="postcard-scene">
-<h2 class="postcard-title fat reveal">un gesto<br>lo cambia<br>todo.</h2>
-<div class="postcard" id="postcard"><div class="postcard-word">haz<br>que<br>llegue</div><div class="postcard-heart">💌</div></div>
-<p class="postcard-hint">toca la postal.</p>
+<section class="screen choice-scene">
+<h2 class="choice-title fat reveal">¿qué<br>te mueve?</h2>
+<p class="choice-sub">elige lo que más te representa.</p>
+<div class="stamps">
+<button class="stamp" style="--rot:-3deg" aria-pressed="false"><strong>el<br>arte</strong><em>✿</em></button>
+<button class="stamp" style="--rot:2deg" aria-pressed="false"><strong>las<br>ideas</strong><em>♡</em></button>
+<button class="stamp" style="--rot:2deg" aria-pressed="false"><strong>los<br>detalles</strong><em>✉</em></button>
+<button class="stamp" style="--rot:-2deg" aria-pressed="false"><strong>todo<br>junto</strong><em>★</em></button>
+</div>
+<p class="choice-note">tu elección también forma parte de postella.</p>
 </section>
-<section class="question">
-<h2 class="fat reveal"><span>tu</span><span class="line2">turno.</span></h2>
-<a class="question-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>hacer el cuestionario</span><b>↗</b></a>
-<img class="question-mascot" src="mascota-postella.png" alt="">
+<section class="screen final-scene">
+<h2 class="final-title fat"><span>ahora</span><span class="outline">te</span><span>toca.</span></h2>
+<img class="final-mascot" src="mascota-postella.png" alt="mascota de postella">
+<a class="final-link" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>hacer el cuestionario</span><b>↗</b></a>
 </section>
 </main>
-<footer class="footer"><img src="postella-logo.png" alt="postella"><span class="footer-heart">💌</span></footer>
+<footer class="footer"><img src="postella-logo.png" alt="postella"><span>💌</span></footer>
 <script>
-(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const nodes=document.querySelectorAll('.reveal');if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});nodes.forEach(n=>io.observe(n))}else nodes.forEach(n=>n.classList.add('visible'));
-const progress=document.getElementById('progress');function scroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'}addEventListener('scroll',scroll,{passive:true});scroll();
-const card=document.getElementById('postcard');card.addEventListener('click',()=>card.classList.toggle('open'));
-const mascot=document.getElementById('mascot');let down=false,startX=0,startY=0,dx=0,dy=0;
-mascot.addEventListener('pointerdown',e=>{down=true;startX=e.clientX-dx;startY=e.clientY-dy;mascot.setPointerCapture(e.pointerId);mascot.style.animation='none'});
-mascot.addEventListener('pointermove',e=>{if(!down)return;dx=e.clientX-startX;dy=e.clientY-startY;mascot.style.translate=Math.max(-innerWidth*.22,Math.min(innerWidth*.22,dx))+'px '+Math.max(-90,Math.min(90,dy))+'px'});
-function end(){if(!down)return;down=false;mascot.style.transition='translate .6s cubic-bezier(.16,1,.3,1)';mascot.style.translate='0 0';dx=dy=0;setTimeout(()=>{mascot.style.transition='';mascot.style.animation='float 4.8s ease-in-out infinite'},620)}
-mascot.addEventListener('pointerup',end);mascot.addEventListener('pointercancel',end);
+(()=>{const env=document.getElementById('envelope');function open(){env.classList.toggle('open')}env.addEventListener('click',open);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+document.querySelectorAll('.stamp').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.stamp').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});b.classList.add('selected');b.setAttribute('aria-pressed','true')}));
+const reveal=document.querySelectorAll('.reveal');if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});reveal.forEach(x=>io.observe(x))}else reveal.forEach(x=>x.classList.add('on'));
+const bar=document.getElementById('progress');function update(){const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?scrollY/max*100:0)+'%'}addEventListener('scroll',update,{passive:true});update();
 })();
 </script></body></html>
