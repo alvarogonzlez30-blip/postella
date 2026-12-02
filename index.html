@@ -334,6 +334,33 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
   line-height:1.16;
   padding-block:.025em;
 }
+
+/* ajuste tipográfico: Bagel Fat One necesita más caja vertical */
+.letter-reveal{
+  line-height:1.32!important;
+  padding:.28em .06em .34em!important;
+  overflow:visible!important;
+  contain:none!important;
+}
+.letter-reveal .word{
+  line-height:1.32!important;
+  padding-top:.08em;
+  padding-bottom:.10em;
+  overflow:visible!important;
+}
+.letter-reveal .letter{
+  line-height:1.32!important;
+  padding-top:.04em;
+  padding-bottom:.04em;
+  overflow:visible!important;
+}
+/* la cabecera fija ya no deja transparentar restos de titulares por debajo */
+header{
+  background:var(--sky)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  isolation:isolate;
+}
 </style></head>
 <body>
 <header><a class="logo" href="#inicio"><img src="postella-logo.png" alt="postella"></a><div class="navright"><a class="navbtn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener">cuestionario ↗</a><button class="menu" id="menu" aria-label="ir al cuestionario">☰</button></div></header>
