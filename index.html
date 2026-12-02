@@ -96,6 +96,28 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 @keyframes heartBeat{0%,100%{transform:scale(1) rotate(-12deg)}50%{transform:scale(1.14) rotate(5deg)}}
 @media(max-width:600px){.hero{min-height:790px}.hero h1{font-size:clamp(82px,21vw,135px)}.hero-mascot{top:21%;right:0;width:48vw}.stamp{top:25%}.envelope{top:56%}.playground{gap:7px;min-height:240px}.play-card{padding:7px;box-shadow:4px 5px var(--ink)}.play-card small{font-size:10px}.mail{height:220px}.mailbox-stage{height:290px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* interacciones corregidas: capas independientes y estados visibles en móvil */
+.mail{appearance:none;-webkit-appearance:none;padding:0;display:block;position:relative;overflow:visible;background:transparent;border:0;box-shadow:none;transform:none!important;touch-action:manipulation}
+.mail-back{position:absolute;inset:0;background:#e79eac;border:2px solid var(--ink);border-radius:5px;box-shadow:9px 10px var(--ink);z-index:0}
+.mail-letter{position:absolute;left:8%;right:8%;top:7%;height:86%;background:var(--cream);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;padding:15px;z-index:1;transform:translateY(30%);opacity:0;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .25s ease;pointer-events:none}
+.mail-letter .letter-emoji{font-size:38px}
+.mail-letter strong{font:clamp(23px,5vw,36px)/.9 Bagel}
+.mail-letter small{font:15px Fredoka}
+.mail-front{position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#d98d9b 50% 51%,transparent 51.5%),linear-gradient(215deg,transparent 49.5%,#d98d9b 50% 51%,transparent 51.5%);z-index:3;pointer-events:none}
+.mail-flap{position:absolute;left:0;right:0;top:0;height:58%;background:#f2b0be;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transform:rotateX(0);transition:transform .65s cubic-bezier(.2,.8,.2,1);z-index:4;pointer-events:none;backface-visibility:hidden}
+.mail.open .mail-letter{transform:translateY(-42%);opacity:1;transition-delay:.12s;z-index:5}
+.mail.open .mail-flap{transform:rotateX(180deg);z-index:1}
+.mail.open .mail-front{opacity:.25}
+.mail:focus-visible{outline:4px solid var(--blue);outline-offset:9px}
+.play-card{position:relative;overflow:hidden;transform-style:flat!important;transition:transform .35s ease,background .3s ease!important;touch-action:manipulation}
+.play-card span,.play-card b,.play-card small,.play-card i{transition:opacity .2s ease,transform .3s ease}
+.play-card i{display:none;font:clamp(19px,3.7vw,29px)/1 Bagel;font-style:normal;padding:12px 3px;color:var(--ink)}
+.play-card.flipped,.play-card.flipped:hover{transform:translateY(-12px) rotate(0) scale(1.035)!important;background:var(--yellow)!important}
+.play-card.flipped span,.play-card.flipped b,.play-card.flipped small{display:none}
+.play-card.flipped i{display:block;animation:revealMessage .35s both}
+@keyframes revealMessage{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
+@media(max-width:600px){.mail{width:min(78vw,390px);height:220px}.mailbox-stage{height:290px}}
 </style></head>
 <body>
 <header><a class="logo" href="#inicio"><img src="postella-logo.png" alt="postella"></a><div class="navright"><a class="navbtn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener">cuestionario ↗</a><button class="menu" id="menu" aria-label="ir al cuestionario">☰</button></div></header>
@@ -115,15 +137,17 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 <article class="product"><div class="art"><b>hecho<br>con amor.</b></div><h3>detalles especiales</h3></article>
 </div></section>
 <section class="section club"><h2 class="fat">que no se<br>pierda la <span>magia.</span></h2><p>queremos recuperar la ilusión de enviar y recibir algo bonito. ¿nos ayudas a imaginarlo?</p><a class="big-btn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>¡claro que sí!</span><b>↗</b></a></section>
-<section class="section mailbox"><h2 class="fat">tienes una<br><span>carta.</span></h2><div class="mailbox-stage"><div class="mail" id="mail" role="button" tabindex="0" aria-label="abrir la carta">
-<div class="mail-back"></div><div class="mail-letter"><span>💌</span><strong>hola, persona bonita.</strong><small>hay cosas que merecen llegar en papel.</small></div><div class="mail-front"></div><div class="mail-flap"></div>
-</div></div><p>toca el sobre para abrirlo 💌</p></section>
+<section class="section mailbox"><h2 class="fat">tienes una<br><span>carta.</span></h2><div class="mailbox-stage"><button class="mail" id="mail" type="button" aria-expanded="false" aria-label="abrir la carta">
+<span class="mail-back"></span>
+<span class="mail-letter"><span class="letter-emoji">💌</span><strong>hola, persona bonita.</strong><small>hay cosas que merecen llegar en papel.</small></span>
+<span class="mail-front"></span><span class="mail-flap"></span>
+</button></div><p>toca el sobre para abrirlo 💌</p></section>
 <section class="section interactive" id="juega">
 <div class="interactive-head"><h2 class="fat">un detalle<br><span>para ti.</span></h2><p>mueve las postales. cada una guarda una pequeña sorpresa.</p></div>
 <div class="playground">
-<button class="play-card pc-one" type="button"><span>✿</span><b>que tengas<br>un día bonito</b><small>toca para girar</small></button>
-<button class="play-card pc-two" type="button"><span>♡</span><b>te mando<br>un abrazo</b><small>toca para girar</small></button>
-<button class="play-card pc-three" type="button"><span>☼</span><b>hoy puede<br>ser especial</b><small>toca para girar</small></button>
+<button class="play-card pc-one" type="button" aria-pressed="false"><span>✿</span><b>que tengas<br>un día bonito</b><small>toca para descubrir</small><i>porque sí, porque te lo mereces. 💌</i></button>
+<button class="play-card pc-two" type="button" aria-pressed="false"><span>♡</span><b>te mando<br>un abrazo</b><small>toca para descubrir</small><i>de esos que arreglan un poquito el día.</i></button>
+<button class="play-card pc-three" type="button" aria-pressed="false"><span>☼</span><b>hoy puede<br>ser especial</b><small>toca para descubrir</small><i>ojalá hoy te pase algo precioso.</i></button>
 </div>
 </section>
 <section class="section faq"><h2 class="fat">preguntas<br>frecuentes.</h2>
@@ -135,10 +159,17 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 </main><footer><img src="postella-logo.png" alt="postella"><b>haz que llegue 💌</b></footer>
 <script>
 const mail=document.getElementById('mail');
-function toggleMail(){mail.classList.toggle('open');}
-mail.addEventListener('click',toggleMail);
-mail.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleMail();}});
-document.querySelectorAll('.play-card').forEach(card=>card.addEventListener('click',()=>card.classList.toggle('flipped')));
+mail.addEventListener('click',()=>{
+ const isOpen=mail.classList.toggle('open');
+ mail.setAttribute('aria-expanded',String(isOpen));
+ mail.setAttribute('aria-label',isOpen?'cerrar la carta':'abrir la carta');
+});
+document.querySelectorAll('.play-card').forEach(card=>{
+ card.addEventListener('click',()=>{
+  const flipped=card.classList.toggle('flipped');
+  card.setAttribute('aria-pressed',String(flipped));
+ });
+});
 const revealTargets=document.querySelectorAll('.section h2,.product,.mailbox-stage,.faq details,.interactive-head,.play-card');
 revealTargets.forEach(el=>el.classList.add('reveal'));
 if('IntersectionObserver' in window){
