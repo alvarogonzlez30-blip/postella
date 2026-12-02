@@ -311,6 +311,29 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 .letter-reveal.is-visible .letter{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}
 .letter-reveal .word-gap{display:inline;white-space:pre}
 @media(prefers-reduced-motion:reduce){.letter-reveal .letter{opacity:1;filter:none;transform:none;transition:none;will-change:auto}}
+
+/* corrección definitiva de saltos y recorte en titulares */
+.letter-reveal{
+  display:block;
+  line-height:1.16!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:.18em .04em .24em!important;
+  box-sizing:content-box;
+}
+.letter-reveal .word{
+  display:inline-block;
+  white-space:nowrap;
+  vertical-align:baseline;
+  line-height:1.16;
+}
+.letter-reveal .letter{
+  vertical-align:baseline;
+  line-height:1.16;
+  padding-block:.025em;
+}
 </style></head>
 <body>
 <header><a class="logo" href="#inicio"><img src="postella-logo.png" alt="postella"></a><div class="navright"><a class="navbtn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener">cuestionario ↗</a><button class="menu" id="menu" aria-label="ir al cuestionario">☰</button></div></header>
@@ -402,10 +425,10 @@ bigHeadlines.forEach(heading=>{
  let index=0;
  nodes.forEach(node=>{
   const fragment=document.createDocumentFragment();
-  const parts=node.textContent.split(/(\\s+)/);
+  const parts=node.textContent.split(/(\s+)/);
   parts.forEach(part=>{
    if(!part)return;
-   if(/^\\s+$/.test(part)){
+   if(/^\s+$/.test(part)){
     const gap=document.createElement('span');gap.className='word-gap';gap.textContent=part;fragment.appendChild(gap);
    }else{
     const word=document.createElement('span');word.className='word';
