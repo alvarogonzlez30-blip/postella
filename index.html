@@ -212,6 +212,77 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
  .machine-base{bottom:-35px}
  .play-card{flex-basis:72vw;min-height:285px}
 }
+
+/* correcciones finales de encuadre móvil */
+@media(max-width:699px){
+ .playground{
+   display:grid!important;
+   grid-template-columns:repeat(2,minmax(0,1fr));
+   gap:14px;
+   width:100%;
+   margin:0;
+   padding:12px 0 24px;
+   overflow:visible;
+   scroll-snap-type:none;
+ }
+ .play-card{
+   width:100%!important;
+   max-width:none!important;
+   min-width:0!important;
+   min-height:250px;
+   height:270px;
+   flex:none!important;
+   aspect-ratio:auto;
+   padding:13px 8px 14px;
+   gap:10px;
+   transform:none!important;
+ }
+ .play-card b{font-size:clamp(20px,5.3vw,27px);overflow-wrap:anywhere}
+ .play-card small{font-size:12px;line-height:1.15;min-height:30px}
+ .play-card i{font-size:clamp(17px,4.2vw,22px);line-height:.98}
+ .play-card:nth-child(2){transform:translateY(12px)!important}
+ .play-card:nth-child(3){transform:translateY(-3px)!important}
+ .interactive{padding-bottom:75px}
+ .machine-stage{min-height:590px;padding:12px 0 90px;overflow:visible}
+ .postal-machine{width:min(78vw,315px);height:380px;transform:rotate(-1deg)}
+ .machine-top{height:48px;margin:12px 13px 7px;padding:0 13px;font-size:23px}
+ .machine-window{height:150px;margin:9px auto;width:78%}
+ .machine-preview{width:116px;height:126px}
+ .machine-preview strong{font-size:19px}
+ .machine-controls{height:30px}
+ .machine-output{bottom:-68px;left:50%;transform:translateX(-50%);width:170px;height:55px;z-index:5;overflow:visible}
+ .machine-output:before{top:-8px;height:10px}
+ .output-card{
+   left:12px;right:12px;bottom:8px;height:160px;
+   padding:9px 7px;gap:6px;transform:translateY(105%);
+   z-index:6;
+ }
+ .output-card span{font-size:25px}
+ .output-card strong{font-size:clamp(19px,5vw,23px);line-height:.92;overflow-wrap:anywhere}
+ .output-card small{font-size:10px}
+ .postal-machine.dispensing .output-card{transform:translateY(-10%);opacity:1;z-index:8}
+ .machine-base{bottom:-47px;height:22px}
+ .machine-button{margin-top:0;position:relative;z-index:9}
+ .machine-hint{margin:17px auto 0;max-width:330px}
+}
+@media(max-width:380px){
+ .play-card{height:245px;min-height:245px}
+ .play-card b{font-size:19px}
+ .play-card small{font-size:11px}
+ .machine-stage{min-height:560px}
+ .postal-machine{width:80vw;height:360px}
+ .machine-window{height:138px}
+ .machine-output{bottom:-63px}
+}
+@media(min-width:700px){
+ .playground{display:flex;justify-content:center;gap:24px;overflow:visible}
+ .play-card{width:220px;min-height:320px}
+ .machine-stage{min-height:600px;padding-bottom:85px}
+ .postal-machine{height:410px}
+ .machine-output{bottom:-65px}
+ .output-card{height:170px}
+ .postal-machine.dispensing .output-card{transform:translateY(-10%)}
+}
 </style></head>
 <body>
 <header><a class="logo" href="#inicio"><img src="postella-logo.png" alt="postella"></a><div class="navright"><a class="navbtn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener">cuestionario ↗</a><button class="menu" id="menu" aria-label="ir al cuestionario">☰</button></div></header>
@@ -234,7 +305,7 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 <section class="section mailbox" id="postalera">
 <div class="machine-intro"><h2 class="fat">una postal<br><span>recién salida.</span></h2><p>hemos preparado algo bonito. pulsa y deja que postella elija por ti.</p></div>
 <div class="machine-stage">
-<div class="machine-spark spark-a">✦</div><div class="machine-spark spark-b">✳</div><div class="machine-spark spark-c">✦</div>
+<div class="machine-spark spark-a">✦</div><div class="machine-spark spark-b">💌</div><div class="machine-spark spark-c">✦</div>
 <div class="postal-machine" id="postalMachine">
 <div class="machine-top"><span>postella</span><b>✿</b></div>
 <div class="machine-window"><div class="machine-orbit orbit-one"></div><div class="machine-orbit orbit-two"></div><div class="machine-preview" id="machinePreview"><span>💌</span><strong>un poquito<br>de cariño.</strong></div></div>
