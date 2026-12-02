@@ -5,9 +5,9 @@
 <meta name="theme-color" content="#c7e4f5">
 <title>postella — haz que llegue</title>
 <style>
-@font-face{font-family:Mocha;src:url("Mocha%20Squishy.otf")}@font-face{font-family:Fredoka;src:url("Fredoka-Regular.ttf")}
+@font-face{font-family:Matcha;src:url("Matcha%20Cih.otf")}@font-face{font-family:Bagel;src:url("BagelFatOne-Regular.ttf")}@font-face{font-family:Fredoka;src:url("Fredoka-Regular.ttf")}
 :root{--sky:#c8e5f5;--pink:#f2b0be;--cream:#eeeae7;--brown:#ad8875;--blue:#8dc6e8;--ink:#25201f;--yellow:#f6d878;--red:#df7180}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:Fredoka,Arial,sans-serif;background:var(--sky);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.fat{font-family:Mocha,Impact,sans-serif;font-weight:400;letter-spacing:-.045em;line-height:1.02}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:Fredoka,Arial,sans-serif;background:var(--sky);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.fat{font-family:Matcha,Impact,sans-serif;font-weight:400;letter-spacing:-.045em;line-height:1.02}
 header{height:74px;position:absolute;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
 .logo{width:128px;height:48px;background:var(--cream);padding:5px 8px;border:2px solid var(--ink);border-radius:8px;box-shadow:4px 4px var(--ink);transform:rotate(-2deg)}.logo img{width:100%;height:100%;object-fit:contain}
 .navright{display:flex;gap:9px;align-items:center}.navbtn{border:2px solid var(--ink);border-radius:30px;background:var(--pink);padding:11px 16px;box-shadow:3px 3px var(--ink);font-size:15px}.menu{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--cream);font-size:22px;box-shadow:3px 3px var(--ink)}
@@ -387,11 +387,18 @@ header{
   transform:translate3d(0,0,0);
 }
 
-/* Mocha Squishy: métricas de titulares para evitar recortes */
-.fat{font-family:Mocha,Impact,sans-serif!important;line-height:1.06!important;letter-spacing:-.045em}
+/* Matcha Cih: métricas de titulares */
+.fat{font-family:Matcha,Impact,sans-serif!important;line-height:1.06!important;letter-spacing:-.045em}
 .letter-reveal{line-height:1.12!important;padding:.10em .035em .16em!important;overflow:visible!important}
 .letter-reveal .word{line-height:1.12!important;padding:0;vertical-align:baseline}
 .letter-reveal .letter{line-height:1.12!important;padding:0;vertical-align:baseline}
+
+/* jerarquía tipográfica POSTELLA */
+.fat{font-family:Matcha,Impact,sans-serif!important;line-height:1.08!important;letter-spacing:-.025em!important}
+.brand-word{font-family:Bagel, sans-serif!important;letter-spacing:0!important;font-weight:400!important}
+.machine-top .brand-word{font-size:29px}
+.output-card small .brand-word{font-size:1.15em}
+.hero h1 em .brand-word{font-size:.92em}
 </style></head>
 <body>
 <header><a class="logo" href="#inicio"><img src="postella-logo.png" alt="postella"></a><div class="navright"><a class="navbtn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener">cuestionario ↗</a><button class="menu" id="menu" aria-label="ir al cuestionario">☰</button></div></header>
@@ -399,7 +406,7 @@ header{
 <section class="hero"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
 <div class="float-card stamp">un sello<br>para ti</div><div class="float-card envelope"></div>
 <img class="hero-mascot" src="mascota-postella.png" alt="mascota de postella">
-<h1 class="fat">haz que <span>llegue.</span><em>💌 postella</em></h1>
+<h1 class="fat">haz que <span>llegue.</span><em>💌 <span class="brand-word">postella</span></em></h1>
 <div class="hero-sub"><p>tenemos algo<br>que preguntarte</p><a class="big-btn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>ayúdanos a crear</span><b>↗</b></a></div>
 </section>
 <div class="ticker"><div><span>cartas que emocionan <i>✿</i> ideas que llegan <i>✿</i> detalles que se quedan <i>✿</i> </span><span>cartas que emocionan <i>✿</i> ideas que llegan <i>✿</i> detalles que se quedan <i>✿</i> </span></div></div>
@@ -416,10 +423,10 @@ header{
 <div class="machine-stage">
 <div class="machine-spark spark-a">✦</div><div class="machine-spark spark-b">💌</div><div class="machine-spark spark-c">✦</div>
 <div class="postal-machine" id="postalMachine">
-<div class="machine-top"><span>postella</span><b>✿</b></div>
+<div class="machine-top"><span class="brand-word">postella</span><b>✿</b></div>
 <div class="machine-window"><div class="machine-orbit orbit-one"></div><div class="machine-orbit orbit-two"></div><div class="machine-preview" id="machinePreview"><span>💌</span><strong>un poquito<br>de cariño.</strong></div></div>
 <div class="machine-controls"><div class="machine-slot"><span></span></div><div class="machine-light"></div></div>
-<div class="machine-output"><div class="output-card" id="outputCard"><span>💌</span><strong>que hoy te<br>pasen cosas<br>bonitas.</strong><small>con cariño, postella</small></div></div>
+<div class="machine-output"><div class="output-card" id="outputCard"><span>💌</span><strong>que hoy te<br>pasen cosas<br>bonitas.</strong><small>con cariño, <span class="brand-word">postella</span></small></div></div>
 <div class="machine-base"><span>HECHO PARA TI</span></div>
 </div>
 </div>
@@ -460,7 +467,7 @@ document.getElementById('makePostcard').addEventListener('click',()=>{
  const [a,b,c,emoji]=postalMessages[postalIndex];
  machine.classList.remove('dispensing');
  void machine.offsetWidth;
- output.innerHTML=`<span>${emoji}</span><strong>${a}<br>${b}<br>${c}</strong><small>con cariño, postella</small>`;
+ output.innerHTML=`<span>${emoji}</span><strong>${a}<br>${b}<br>${c}</strong><small>con cariño, <span class="brand-word">postella</span></small>`;
  preview.innerHTML=`<span>${emoji}</span><strong>${a}<br>${b}</strong>`;
  machine.classList.add('dispensing');
  machineHint.textContent='¡tu postal acaba de salir! toca otra vez para recibir otra 💌';
