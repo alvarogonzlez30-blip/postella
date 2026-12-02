@@ -172,6 +172,46 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 @keyframes artFlower{to{transform:rotate(340deg)}}
 @media(min-width:760px){.machine-stage{min-height:560px}.postal-machine{transform:scale(1.08) rotate(-2deg)}.machine-intro p{margin-bottom:40px}}
 @media(max-width:430px){.machine-stage{min-height:465px}.postal-machine{width:78vw;height:405px}.machine-window{height:185px}.machine-spark{font-size:32px}.machine-output{width:170px}.machine-button{font-size:22px}}
+
+/* ajuste móvil: máquina compacta y postales legibles */
+.machine-stage{min-height:470px;padding:8px 0 20px}
+.postal-machine{width:min(82vw,330px);height:390px;border-radius:34px 34px 22px 22px;box-shadow:9px 11px 0 var(--ink);transform:rotate(-1deg)}
+.machine-top{height:52px;margin:14px 15px 8px;font-size:25px;border-radius:16px}
+.machine-window{height:160px;width:78%;margin:10px auto}
+.machine-preview{width:125px;height:130px}
+.machine-preview strong{font-size:21px}
+.machine-controls{height:34px}
+.machine-output{bottom:27px;width:154px;height:58px;border-radius:7px 7px 12px 12px;overflow:visible}
+.machine-output:before{top:-8px;height:10px}
+.output-card{left:13px;right:13px;bottom:8px;height:125px;padding:7px;gap:4px;transform:translateY(78%);opacity:0;z-index:1}
+.output-card span{font-size:24px}
+.output-card strong{font-size:20px;line-height:.88}
+.output-card small{font-size:10px}
+.postal-machine.dispensing .output-card{transform:translateY(-13%);opacity:1;z-index:3}
+.machine-base{bottom:-39px;height:23px;font-size:9px}
+.machine-button{margin-top:5px}
+.machine-hint{max-width:330px;line-height:1.2;padding:0 12px}
+.playground{display:flex;justify-content:flex-start;align-items:stretch;gap:14px;max-width:100%;min-height:0;margin:0 -16px;padding:15px 22px 28px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.play-card{flex:0 0 min(68vw,235px);width:min(68vw,235px);max-width:235px;min-height:300px;aspect-ratio:auto;scroll-snap-align:center;padding:17px 12px 18px;gap:13px;border-radius:9px}
+.play-card span{font-size:48px;line-height:1}
+.play-card b{font-size:clamp(23px,6vw,31px);line-height:.92}
+.play-card small{display:block;font:14px/1.1 Fredoka;white-space:normal;max-width:100%;text-align:center;min-height:32px;color:var(--ink);margin-top:auto}
+.play-card i{font-size:25px;line-height:.98;overflow-wrap:anywhere}
+.play-card.flipped small{display:none}
+@media(min-width:700px){
+ .playground{justify-content:center;overflow:visible;margin:0;padding:15px 0 28px}
+ .play-card{flex:0 1 235px;width:235px;min-height:320px}
+ .machine-stage{min-height:500px}
+ .postal-machine{width:330px;height:410px}
+ .machine-window{height:175px}
+}
+@media(max-width:390px){
+ .postal-machine{width:80vw;height:370px}
+ .machine-window{height:145px}
+ .machine-output{bottom:24px}
+ .machine-base{bottom:-35px}
+ .play-card{flex-basis:72vw;min-height:285px}
+}
 </style></head>
 <body>
 <header><a class="logo" href="#inicio"><img src="postella-logo.png" alt="postella"></a><div class="navright"><a class="navbtn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener">cuestionario ↗</a><button class="menu" id="menu" aria-label="ir al cuestionario">☰</button></div></header>
