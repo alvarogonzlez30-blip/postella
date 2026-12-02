@@ -22,30 +22,82 @@ img{display:block;max-width:100%}
 .nav{display:flex;align-items:center;gap:8px}
 .nav-cta,.menu{height:43px;border:2px solid var(--ink);border-radius:30px;box-shadow:3px 4px var(--ink);background:var(--pink);padding:0 15px;font-size:15px;display:flex;align-items:center;justify-content:center}
 .menu{width:44px;padding:0;background:var(--cream);font-size:21px}
-.hero{position:relative;min-height:calc(100svh - 68px);min-height:max(820px,calc(100svh - 68px));padding:30px 20px 30px;background:var(--blue);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between}
-.hero:before,.panel-dots:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#fff9 1.4px,transparent 1.4px);background-size:27px 27px;pointer-events:none}
-.hero-top{position:relative;z-index:4}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:20px;background:#ffffffa8;font-size:13px;letter-spacing:.02em}
-.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
-.hero h1{position:relative;z-index:4;margin:58px 0 0;font:clamp(100px,24vw,180px)/.82 Bagel;letter-spacing:-.055em;max-width:900px;width:100%;text-wrap:balance}
-.hero h1 span{display:block;color:var(--coral);margin-left:5vw}
-.hero-mascot{position:absolute;z-index:2;width:min(62vw,320px);right:0%;top:34%;filter:drop-shadow(8px 12px 0 #17204430);animation:float 5s ease-in-out infinite;transform-origin:50% 80%;cursor:pointer;transition:filter .3s}
-.stamp{position:absolute;z-index:3;top:25%;right:8%;width:88px;height:88px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);box-shadow:4px 5px var(--ink);display:grid;place-items:center;text-align:center;font:17px/.9 Bagel;transform:rotate(11deg);animation:stamp 5s ease-in-out infinite}
-.paper-plane{position:absolute;top:53%;left:7%;font-size:48px;transform:rotate(-22deg);animation:plane 6s ease-in-out infinite}
-.hero-bottom{position:relative;z-index:5;display:flex;flex-direction:column;gap:14px;margin-top:auto;padding-top:350px}
-.hero-bottom p{max-width:340px;margin:0;font-size:20px;line-height:1.2}
+
+
 .pill-cta{width:100%;min-height:62px;padding:13px 20px;border:2px solid var(--ink);border-radius:40px;box-shadow:5px 6px var(--ink);background:var(--pink);display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:20px;transition:transform .2s,box-shadow .2s}
 .pill-cta b{font:30px/1 Bagel}
 .pill-cta:active{transform:translate(4px,4px);box-shadow:1px 2px var(--ink)}
-.hero-postcard{position:absolute;z-index:4;left:5%;top:59%;width:142px;height:190px;padding:0;border:0;background:transparent;transform:rotate(-12deg);filter:drop-shadow(7px 8px 0 #17204425);animation:postcard-drift 6s ease-in-out infinite;cursor:pointer}
-.postcard-back,.postcard-front{position:absolute;inset:0;border:2px solid var(--ink);border-radius:8px;box-shadow:4px 5px var(--ink)}
-.postcard-back{background:var(--yellow);transform:rotate(-9deg) translate(-5px,4px)}
-.postcard-front{background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-origin:bottom left}
-.postcard-front b{font-size:35px}.postcard-front strong{font:22px/.95 Bagel}.postcard-front small{font:12px Fredoka}
-.hero-postcard.open .postcard-front{transform:rotate(13deg) translate(20px,-8px)}
-.hero-postcard:active{scale:.96}
-.hero-mascot:active{filter:drop-shadow(2px 3px 0 #17204430) saturate(1.1)}
-@keyframes postcard-drift{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -13px;rotate:3deg}}
+
+/* HERO — editorial, mobile-first */
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ min-height:calc(100svh - 68px);
+ padding:clamp(28px,6vh,54px) 22px 30px;
+ background:#efeae7;color:var(--ink);
+ display:grid;grid-template-rows:auto minmax(250px,1fr) auto;
+ gap:12px;
+}
+.hero:before{content:none}
+.hero-top{position:relative;z-index:3;align-self:start}
+.hero h1{
+ margin:0;max-width:760px;
+ font:clamp(68px,17vw,116px)/.86 Bagel;
+ letter-spacing:-.055em;
+}
+.hero h1 span{display:block;color:#df8799;margin-left:10vw}
+.hero-art{
+ position:relative;z-index:1;min-height:270px;height:100%;
+ display:grid;place-items:center;isolation:isolate;
+}
+.paper-sculpture{
+ position:relative;width:min(66vw,300px);height:min(76vw,310px);
+ max-height:310px;border-radius:12px 54px 16px 16px;
+ background:linear-gradient(145deg,#f8c3cc 0%,#efaebd 58%,#df8799 100%);
+ border:1.5px solid #e29aaa;
+ box-shadow:18px 22px 0 rgba(23,32,68,.10),0 28px 55px rgba(23,32,68,.13);
+ transform:perspective(900px) rotateY(-11deg) rotateZ(-5deg);
+ animation:sculpture-drift 7s ease-in-out infinite;
+}
+.paper-sculpture:before{
+ content:"";position:absolute;right:-1px;top:-1px;width:34%;height:34%;
+ background:linear-gradient(135deg,#fce5e8 0%,#f7d0d6 48%,#d98294 49%,#e89eac 100%);
+ clip-path:polygon(0 0,100% 0,100% 100%);
+ border-radius:0 48px 0 0;
+ filter:drop-shadow(-3px 4px 3px rgba(23,32,68,.12));
+}
+.paper-sculpture:after{
+ content:"";position:absolute;left:11%;right:11%;bottom:10%;
+ height:1px;background:rgba(255,255,255,.55);
+}
+.hero-mascot{
+ position:absolute;z-index:2;width:min(43vw,190px);max-height:230px;
+ object-fit:contain;left:50%;top:50%;
+ transform:translate(-50%,-44%);
+ filter:drop-shadow(0 12px 12px rgba(23,32,68,.10));
+ animation:mascot-drift 6s ease-in-out infinite;
+}
+.hero-bottom{
+ position:relative;z-index:4;display:flex;flex-direction:column;
+ gap:18px;margin:0;padding:0;align-self:end;
+}
+.hero-bottom p{
+ max-width:430px;margin:0;font-size:clamp(17px,4.4vw,20px);
+ line-height:1.35;color:#303957;
+}
+.hero .pill-cta{
+ width:100%;min-height:58px;padding:13px 20px;
+ border:1.5px solid var(--ink);border-radius:4px;
+ box-shadow:4px 4px 0 var(--ink);background:var(--pink);
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
+ font-size:18px;transition:transform .2s,box-shadow .2s;
+}
+.hero .pill-cta b{font:28px/1 Bagel}
+.hero .pill-cta:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+@keyframes sculpture-drift{
+ 0%,100%{transform:perspective(900px) rotateY(-11deg) rotateZ(-5deg) translateY(0)}
+ 50%{transform:perspective(900px) rotateY(-7deg) rotateZ(-3deg) translateY(-9px)}
+}
+@keyframes mascot-drift{0%,100%{translate:0 0}50%{translate:0 -6px}}
 .ticker-cross{height:154px;position:relative;overflow:hidden;background:var(--pale);isolation:isolate}
 .ticker{position:absolute;left:-8%;width:116%;overflow:hidden;white-space:nowrap;border-block:2px solid var(--ink);padding:10px 0;box-shadow:0 5px 0 #17204418}
 .ticker-one{top:29px;background:var(--pink);transform:rotate(5deg);z-index:2}
@@ -122,20 +174,22 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 @keyframes marquee{to{transform:translateX(-50%)}}
 @keyframes marquee-reverse{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-15px) rotate(-3deg)}}
-@keyframes stamp{0%,100%{transform:rotate(11deg)}50%{transform:rotate(17deg)}}
-@keyframes plane{0%,100%{transform:translate(0) rotate(-22deg)}50%{transform:translate(20px,-12px) rotate(-5deg)}}
+50%{transform:rotate(17deg)}}
+50%{transform:translate(20px,-12px) rotate(-5deg)}}
 @keyframes heart{0%,100%{transform:scale(1) rotate(13deg)}50%{transform:scale(1.2) rotate(-2deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(min-width:760px){
  .header{height:78px;padding-inline:4vw}.logo{width:145px;height:52px}
- .hero{min-height:780px;padding:75px 6vw 48px}
- .hero h1{font-size:clamp(160px,19vw,270px);max-width:1120px;margin-top:55px}
- .hero-mascot{width:min(38vw,440px);right:8%;top:22%}
- .stamp{width:112px;height:112px;right:17%;top:15%;font-size:23px}
- .hero-postcard{width:178px;height:232px;left:8%;top:55%}
- .hero-bottom{flex-direction:row;align-items:center;justify-content:space-between;padding-top:320px}
- .hero-bottom p{font-size:23px}
- .hero-bottom .pill-cta{max-width:460px}
+ .hero{min-height:min(850px,calc(100svh - 78px));padding:clamp(54px,8vh,90px) 8vw 56px;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;column-gap:5vw;row-gap:24px;align-items:center}
+ .hero-top{grid-column:1;grid-row:1;align-self:center}
+ .hero h1{font-size:clamp(112px,12vw,180px);max-width:650px}
+ .hero h1 span{margin-left:4vw}
+ .hero-art{grid-column:2;grid-row:1 / span 2;min-height:500px}
+ .paper-sculpture{width:min(30vw,410px);height:min(38vw,470px);max-height:470px}
+ .hero-mascot{width:min(21vw,250px);max-height:300px}
+ .hero-bottom{grid-column:1;grid-row:2;max-width:560px;gap:22px}
+ .hero-bottom p{font-size:22px}
+ .hero-bottom .pill-cta{max-width:430px}
  .section{padding:110px 7vw}
  .ticker-cross{height:178px}
  .ticker-one{top:35px}.ticker-two{top:91px}
@@ -154,9 +208,10 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 }
 @media(max-width:370px){
  .logo{width:96px}.nav-cta{font-size:13px;padding-inline:11px}
- .hero h1{font-size:20vw;margin-top:44px}.hero-postcard{width:112px;height:150px;top:61%}.postcard-front strong{font-size:18px}
- .hero-mascot{width:47vw;top:30%}
- .stamp{width:65px;height:65px;font-size:14px;right:5%}
+ .hero{padding-inline:18px;gap:8px}
+ .hero h1{font-size:18vw}
+ .paper-sculpture{width:68vw;height:76vw}
+ .hero-mascot{width:45vw}
  .big-title{font-size:55px}
  .palette-card{min-height:170px;padding:12px}
 }
@@ -164,47 +219,6 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .reveal{opacity:1;transform:none}
 }
-
-/* POSTELLA — editorial hero art direction */
-.hero-editorial{min-height:calc(100svh - 68px);min-height:max(790px,calc(100svh - 68px));padding:20px clamp(18px,4vw,64px) 22px;background:#f2e9e2;color:#172044;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto;gap:0;isolation:isolate;overflow:hidden}
-.hero-editorial:before{z-index:-3;background-image:linear-gradient(#1720440a 1px,transparent 1px),linear-gradient(90deg,#1720440a 1px,transparent 1px);background-size:42px 42px;opacity:.5}
-.hero-index{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #17204466;padding:0 0 12px;font:10px Fredoka;letter-spacing:.13em;position:relative;z-index:5}
-.hero-copy{position:relative;z-index:4;padding-top:clamp(34px,7vh,78px);align-self:start}
-.hero-kicker{display:inline-flex;align-items:center;gap:9px;font:12px Fredoka;letter-spacing:.12em;text-transform:uppercase;background:#fffaf4;border:1px solid #172044;padding:8px 12px;border-radius:30px;transform:rotate(-2deg)}
-.hero-kicker i{width:8px;height:8px;background:#df7f8e;border-radius:50%;display:block;box-shadow:0 0 0 4px #df7f8e30}
-.hero-wordmark{font:clamp(100px,20vw,270px)/.72 Bagel;letter-spacing:-.085em;margin:28px 0 0 -0.055em;position:relative;z-index:3;white-space:nowrap;color:#172044;text-shadow:5px 6px 0 #f5b0bd;max-width:100%;}
-.wordmark-period{color:#df7f8e;text-shadow:none}
-.hero-subline{display:flex;align-items:flex-start;gap:clamp(20px,7vw,100px);margin:28px 0 0 5px;position:relative;z-index:5}
-.hero-edition{font:11px/1.35 Fredoka;letter-spacing:.12em;border-left:3px solid #df7f8e;padding-left:10px}
-.hero-subline p{margin:0;font:clamp(17px,2.2vw,25px)/1.05 Bagel;text-transform:lowercase;transform:rotate(-3deg)}
-.hero-stage{position:absolute;z-index:2;right:2%;top:13%;width:min(57vw,700px);height:min(68vh,660px);min-height:440px;pointer-events:none}
-.hero-disc{position:absolute;width:74%;aspect-ratio:1;border-radius:50%;right:5%;top:9%;background:radial-gradient(circle at 34% 28%,#fff5f1 0 8%,#f5b0bd 9% 38%,#e98fa4 70%,#d9788c 100%);box-shadow:inset -28px -34px 60px #9f526c40,20px 30px 60px #17204422;transform:rotate(-18deg)}
-.hero-ring{position:absolute;width:90%;aspect-ratio:1;border:1px solid #17204470;border-radius:50%;right:-2%;top:1%;transform:rotate(22deg) scaleY(.48)}
-.hero-mascot{position:absolute;width:68%;right:10%;top:9%;z-index:4;filter:drop-shadow(18px 22px 0 #17204425);animation:editorial-float 6s ease-in-out infinite;pointer-events:auto}
-.hero-envelope{position:absolute;z-index:5;width:34%;height:25%;left:0;top:43%;background:#a9cce7;border:2px solid #172044;box-shadow:9px 10px 0 #172044;transform:rotate(-13deg);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;overflow:hidden}
-.hero-envelope:before,.hero-envelope:after{content:"";position:absolute;bottom:-1px;width:72%;height:100%;background:#c3d9eb;border:2px solid #172044;transform:rotate(34deg);transform-origin:bottom left}
-.hero-envelope:after{transform:rotate(-34deg);transform-origin:bottom right;background:#d7e5ef}
-.envelope-flap{position:absolute;z-index:2;top:-2px;left:-2px;width:calc(100% + 4px);height:75%;background:#e5edf5;border:2px solid #172044;clip-path:polygon(0 0,100% 0,50% 100%)}
-.hero-envelope span{position:relative;z-index:4;font:8px Fredoka;letter-spacing:.1em}
-.envelope-heart{position:absolute;z-index:3;top:37%;font-size:35px;color:#df7f8e}
-.hero-ticket{position:absolute;z-index:6;right:1%;top:59%;width:25%;aspect-ratio:.72;background:#fffaf4;border:1px solid #172044;outline:1px dashed #172044;outline-offset:-6px;box-shadow:7px 8px 0 #172044;transform:rotate(11deg);padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between}
-.hero-ticket small{font:8px Fredoka;letter-spacing:.1em}.hero-ticket strong{font:clamp(19px,3vw,34px)/.82 Bagel}.hero-ticket i{font-style:normal;font-size:30px;align-self:flex-end;color:#df7f8e}
-.hero-roundel{position:absolute;z-index:7;right:12%;top:1%;width:94px;height:94px;border-radius:50%;background:#f6d87c;border:1px solid #172044;box-shadow:4px 5px 0 #172044;display:grid;place-content:center;text-align:center;font:11px/.95 Bagel;transform:rotate(13deg)}.hero-roundel b{font-size:24px}
-.hero-spark{position:absolute;z-index:6;color:#df7f8e;font-size:48px;animation:spin 18s linear infinite}.spark-one{left:18%;top:12%}.spark-two{right:4%;top:39%;font-size:37px;color:#172044}
-.hero-sunburst{position:absolute;z-index:1;left:2%;top:27%;font-size:clamp(80px,15vw,190px);color:#f6d87c;opacity:.9;transform:rotate(13deg)}
-.orbit-a,.orbit-b{position:absolute;z-index:-1;border:1px solid #1720444d;border-radius:50%;pointer-events:none}.orbit-a{width:450px;height:450px;right:-170px;top:10%;}.orbit-b{width:260px;height:260px;left:-160px;bottom:2%;}
-.hero-postcard{pointer-events:auto;z-index:8;left:8%;top:69%;width:clamp(105px,14vw,170px);height:clamp(145px,19vw,220px);filter:drop-shadow(7px 8px 0 #17204430);animation:postcard-drift 6s ease-in-out infinite}
-.postcard-back,.postcard-front{border-radius:2px}.postcard-front{border-width:1px;box-shadow:none}.postcard-front strong{font-size:clamp(17px,2vw,24px)}
-.hero-editorial-bottom{position:relative;z-index:10;display:flex;flex-direction:column;gap:15px;margin-top:0;padding:24px 0 0;border-top:1px solid #17204466}
-.hero-editorial-bottom p{font:16px/1.25 Fredoka;max-width:320px}.hero-editorial-bottom p b{font-family:Bagel;font-weight:400;font-size:19px}
-.hero-editorial-bottom .pill-cta{max-width:440px;background:#f5b0bd;border-radius:2px;box-shadow:5px 5px #172044;border-width:1px;min-height:56px;font:18px Bagel}
-.hero-footnote{display:flex;justify-content:space-between;gap:12px;padding-top:17px;font:9px Fredoka;letter-spacing:.12em;position:relative;z-index:8}
-@keyframes editorial-float{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-16px) rotate(-2deg)}}
-@media(min-width:760px){.hero-editorial{min-height:calc(100svh - 78px);min-height:max(760px,calc(100svh - 78px));padding:25px 5vw 24px;grid-template-rows:auto 1fr auto auto}.hero-wordmark{font-size:clamp(180px,23vw,330px);margin-top:42px}.hero-copy{padding-top:6vh}.hero-stage{width:min(55vw,760px);height:min(75vh,700px);right:3%;top:8%}.hero-subline{margin-top:42px}.hero-editorial-bottom{flex-direction:row;align-items:end;justify-content:space-between}.hero-editorial-bottom p{font-size:19px}.hero-footnote{padding-top:20px}.hero-postcard{left:1%;top:67%}}
-@media(max-width:600px){.hero-editorial{min-height:820px;min-height:max(820px,calc(100svh - 68px));padding:17px 18px 18px}.hero-index{font-size:8px}.hero-copy{padding-top:46px}.hero-wordmark{font-size:clamp(86px,19.5vw,132px);margin-top:26px;text-shadow:3px 4px 0 #f5b0bd}.hero-subline{margin-top:20px;gap:24px}.hero-edition{font-size:9px}.hero-subline p{font-size:17px}.hero-stage{width:100%;height:470px;min-height:0;top:34%;right:-1%;}.hero-disc{width:80%;right:4%;top:13%}.hero-mascot{width:76%;right:8%;top:14%}.hero-envelope{width:35%;height:22%;left:0;top:48%}.hero-ticket{width:24%;right:0;top:63%;padding:10px 8px}.hero-ticket strong{font-size:21px}.hero-roundel{width:72px;height:72px;right:7%;top:3%;font-size:9px}.hero-roundel b{font-size:19px}.hero-postcard{left:2%;top:72%;width:105px;height:145px}.hero-sunburst{top:35%;left:-4%;font-size:100px}.hero-editorial-bottom{padding-top:17px;gap:12px}.hero-editorial-bottom p{font-size:14px}.hero-editorial-bottom p b{font-size:17px}.hero-editorial-bottom .pill-cta{min-height:53px;font-size:16px}.hero-footnote{font-size:7px;letter-spacing:.07em;padding-top:13px}.orbit-a{right:-260px}.orbit-b{left:-190px}}
-@media(max-width:370px){.hero-wordmark{font-size:18.5vw}.hero-stage{top:36%}.hero-editorial{min-height:840px}.hero-subline{gap:15px}.hero-ticket strong{font-size:18px}}
-@media(prefers-reduced-motion:reduce){.hero-mascot{animation:none}}
-
 </style>
 </head>
 <body>
@@ -217,32 +231,18 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 </header>
 <a class="sticky-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>hacer el cuestionario</span><b>↗</b></a>
 <main id="inicio">
-<section class="hero hero-editorial" aria-label="bienvenida a postella">
- <div class="hero-index"><span>ESTUDIO POSTAL INDEPENDIENTE</span><span>VOL. 01 — 2026</span></div>
- <div class="hero-orbit orbit-a" aria-hidden="true"></div><div class="hero-orbit orbit-b" aria-hidden="true"></div>
- <div class="hero-sunburst" aria-hidden="true">✳</div>
- <div class="hero-copy">
-  <span class="hero-kicker"><i></i> un universo de cosas bonitas</span>
-  <h1 class="hero-wordmark">postella<span class="wordmark-period">.</span></h1>
-  <div class="hero-subline"><span class="hero-edition">PAPELERÍA PARA SENTIR<br>Y COSAS PARA RECORDAR.</span><p>pequeños objetos.<br>grandes historias.</p></div>
+<section class="hero">
+ <div class="hero-top">
+  <h1 class="reveal">haz que <span>llegue.</span></h1>
  </div>
- <div class="hero-stage" aria-label="universo visual de postella">
-  <div class="hero-disc"></div>
-  <div class="hero-ring"></div>
-  <div class="hero-spark spark-one">✳</div><div class="hero-spark spark-two">✦</div>
-  <div class="hero-envelope" aria-hidden="true"><div class="envelope-flap"></div><div class="envelope-heart">♡</div><span>PARA ALGUIEN ESPECIAL</span></div>
-  <div class="hero-ticket" aria-hidden="true"><small>POSTAL Nº 001</small><strong>HAZ<br>QUE<br>LLEGUE</strong><i>✿</i></div>
+ <div class="hero-art reveal" aria-label="Composición tridimensional de papel con la mascota de postella">
+  <div class="paper-sculpture" aria-hidden="true"></div>
   <img class="hero-mascot" src="mascota-postella.png" alt="mascota de postella">
-  <button class="hero-postcard" id="heroPostcard" type="button" aria-label="descubre un mensaje de postella">
-   <span class="postcard-back"></span><span class="postcard-front"><b>💌</b><strong>algo bonito<br>está por llegar.</strong><small>con cariño, postella</small></span>
-  </button>
-  <div class="hero-roundel">MADE<br>WITH<br><b>♡</b></div>
  </div>
- <div class="hero-bottom hero-editorial-bottom">
-  <p>un proyecto creativo que empieza contigo.<br><b>¿nos ayudas a imaginarlo?</b></p>
-  <a class="pill-cta first-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>entra en nuestro universo</span><b>↗</b></a>
+ <div class="hero-bottom reveal">
+  <p>pequeños objetos, grandes historias. descubre un universo de postales ilustradas, papelería y regalos especiales.</p>
+  <a class="pill-cta first-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>descubre postella</span><b>↗</b></a>
  </div>
- <div class="hero-footnote"><span>POSTALES · PAPELERÍA · PEQUEÑOS REGALOS</span><span>DESLIZA PARA EXPLORAR ↓</span></div>
 </section>
 <div class="ticker-cross" aria-label="cosas bonitas que llegan">
  <div class="ticker ticker-one"><div class="ticker-track"><span>cosas bonitas que llegan <i>✿</i> detalles para guardar <i>✿</i> un mensaje para ti <i>✿</i> </span><span>cosas bonitas que llegan <i>✿</i> detalles para guardar <i>✿</i> un mensaje para ti <i>✿</i> </span></div></div>
@@ -299,8 +299,6 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 <script>
 (()=>{
  const menu=document.getElementById('menu');
- const heroPostcard=document.getElementById('heroPostcard');
- heroPostcard.addEventListener('click',()=>heroPostcard.classList.toggle('open'));
  menu.addEventListener('click',()=>window.open('https://form.typeform.com/to/PllsCbEP','_blank','noopener'));
  const stack=document.getElementById('stack'),hint=document.getElementById('surpriseHint');
  let turn=0;
