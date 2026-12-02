@@ -48,7 +48,7 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 .stamp{animation:stampDrop .9s .5s cubic-bezier(.2,1.6,.4,1) both, floaty 6s 1.4s ease-in-out infinite}
 .hero-sub{z-index:6}
 .ticker{position:relative;z-index:4}
-.intro h2,.postcards h2,.club h2,.mailbox h2,.faq h2,.final h2{animation:headlineIn .55s cubic-bezier(.22,.75,.25,1) both}
+
 .section{isolation:isolate}
 .section:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:radial-gradient(#fff9 1px,transparent 1px);background-size:24px 24px;opacity:.38}
 .product{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
@@ -283,6 +283,32 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
  .output-card{height:170px}
  .postal-machine.dispensing .output-card{transform:translateY(-10%)}
 }
+
+/* titulares con aparición letra a letra, inspirada en el ritmo de la referencia */
+.letter-reveal .letter{
+ display:inline-block;
+ opacity:0;
+ filter:blur(9px);
+ transform:translate3d(0,16px,0);
+ transition:opacity .62s cubic-bezier(.2,.7,.2,1),filter .72s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1);
+ transition-delay:var(--letter-delay,0ms);
+ will-change:opacity,filter,transform;
+}
+.letter-reveal.is-visible .letter{
+ opacity:1;
+ filter:blur(0);
+ transform:translate3d(0,0,0);
+}
+.letter-reveal .letter-space{display:inline-block;width:.27em}
+@media(prefers-reduced-motion:reduce){
+ .letter-reveal .letter{opacity:1;filter:none;transform:none;transition:none;will-change:auto}
+}
+
+/* titulares con aparición letra a letra y desenfoque suave */
+.letter-reveal .letter{display:inline-block;opacity:0;filter:blur(9px);transform:translate3d(0,16px,0);transition:opacity .62s cubic-bezier(.2,.7,.2,1),filter .72s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1);transition-delay:var(--letter-delay,0ms);will-change:opacity,filter,transform}
+.letter-reveal.is-visible .letter{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}
+.letter-reveal .letter-space{display:inline-block;width:.27em}
+@media(prefers-reduced-motion:reduce){.letter-reveal .letter{opacity:1;filter:none;transform:none;transition:none;will-change:auto}}
 </style></head>
 <body>
 <header><a class="logo" href="#inicio"><img src="postella-logo.png" alt="postella"></a><div class="navright"><a class="navbtn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener">cuestionario ↗</a><button class="menu" id="menu" aria-label="ir al cuestionario">☰</button></div></header>
@@ -362,12 +388,38 @@ document.querySelectorAll('.play-card').forEach(card=>{
   card.setAttribute('aria-pressed',String(flipped));
  });
 });
-const revealTargets=document.querySelectorAll('.section h2,.product,.machine-stage,.machine-button,.faq details,.interactive-head,.play-card');
+const revealTargets=document.querySelectorAll('.product,.machine-stage,.machine-button,.faq details,.interactive-head,.play-card');
 revealTargets.forEach(el=>el.classList.add('reveal'));
+const bigHeadlines=document.querySelectorAll('.section h2');
+bigHeadlines.forEach(heading=>{
+ if(heading.dataset.lettersReady)return;
+ heading.dataset.lettersReady='true';
+ const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ let index=0;
+ nodes.forEach(node=>{
+  const fragment=document.createDocumentFragment();
+  for(const char of node.textContent){
+   if(char===' '||char==='\\n'||char==='\\t'){
+    const space=document.createElement('span');space.className='letter-space';space.setAttribute('aria-hidden','true');space.textContent=' ';fragment.appendChild(space);
+   }else{
+    const span=document.createElement('span');span.className='letter';span.style.setProperty('--letter-delay',Math.min(index*22,660)+'ms');span.textContent=char;fragment.appendChild(span);index++;
+   }
+  }
+  node.parentNode.replaceChild(fragment,node);
+ });
+ heading.classList.add('letter-reveal');
+});
 if('IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}),{threshold:.12});
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('in-view','is-visible');observer.unobserve(entry.target)}
+ }),{threshold:.05,rootMargin:'0px 0px -6% 0px'});
  revealTargets.forEach(el=>observer.observe(el));
-}else{revealTargets.forEach(el=>el.classList.add('in-view'));}
-
+ bigHeadlines.forEach(el=>observer.observe(el));
+}else{
+ revealTargets.forEach(el=>el.classList.add('in-view'));
+ bigHeadlines.forEach(el=>el.classList.add('is-visible'));
+}
 document.getElementById('menu').addEventListener('click',()=>window.open('https://form.typeform.com/to/PllsCbEP','_blank','noopener'));
 </script></body></html>
