@@ -22,31 +22,70 @@ img{display:block;max-width:100%}
 .nav{display:flex;align-items:center;gap:8px}
 .nav-cta,.menu{height:43px;border:2px solid var(--ink);border-radius:30px;box-shadow:3px 4px var(--ink);background:var(--pink);padding:0 15px;font-size:15px;display:flex;align-items:center;justify-content:center}
 .menu{width:44px;padding:0;background:var(--cream);font-size:21px}
-.hero{position:relative;min-height:calc(100svh - 68px);min-height:max(820px,calc(100svh - 68px));padding:30px 20px 30px;background:var(--blue);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between}
-.hero:before,.panel-dots:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#fff9 1.4px,transparent 1.4px);background-size:27px 27px;pointer-events:none}
-.hero-top{position:relative;z-index:4}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:20px;background:#ffffffa8;font-size:13px;letter-spacing:.02em}
-.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
-.hero h1{position:relative;z-index:4;margin:58px 0 0;font:clamp(100px,24vw,180px)/.82 Bagel;letter-spacing:-.055em;max-width:900px;width:100%;text-wrap:balance}
-.hero h1 span{display:block;color:var(--coral);margin-left:5vw}
-.hero-mascot{position:absolute;z-index:2;width:min(62vw,320px);right:0%;top:34%;filter:drop-shadow(8px 12px 0 #17204430);animation:float 5s ease-in-out infinite;transform-origin:50% 80%;cursor:pointer;transition:filter .3s}
-.stamp{position:absolute;z-index:3;top:25%;right:8%;width:88px;height:88px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);box-shadow:4px 5px var(--ink);display:grid;place-items:center;text-align:center;font:17px/.9 Bagel;transform:rotate(11deg);animation:stamp 5s ease-in-out infinite}
-.paper-plane{position:absolute;top:53%;left:7%;font-size:48px;transform:rotate(-22deg);animation:plane 6s ease-in-out infinite}
-.hero-bottom{position:relative;z-index:5;display:flex;flex-direction:column;gap:14px;margin-top:auto;padding-top:350px}
-.hero-bottom p{max-width:340px;margin:0;font-size:20px;line-height:1.2}
+
+
+
+
+
+
+
+
+
+
+
 .pill-cta{width:100%;min-height:62px;padding:13px 20px;border:2px solid var(--ink);border-radius:40px;box-shadow:5px 6px var(--ink);background:var(--pink);display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:20px;transition:transform .2s,box-shadow .2s}
 .pill-cta b{font:30px/1 Bagel}
 .pill-cta:active{transform:translate(4px,4px);box-shadow:1px 2px var(--ink)}
-.hero-postcard{position:absolute;z-index:4;left:5%;top:59%;width:142px;height:190px;padding:0;border:0;background:transparent;transform:rotate(-12deg);filter:drop-shadow(7px 8px 0 #17204425);animation:postcard-drift 6s ease-in-out infinite;cursor:pointer}
-.postcard-back,.postcard-front{position:absolute;inset:0;border:2px solid var(--ink);border-radius:8px;box-shadow:4px 5px var(--ink)}
-.postcard-back{background:var(--yellow);transform:rotate(-9deg) translate(-5px,4px)}
-.postcard-front{background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-origin:bottom left}
-.postcard-front b{font-size:35px}.postcard-front strong{font:22px/.95 Bagel}.postcard-front small{font:12px Fredoka}
-.hero-postcard.open .postcard-front{transform:rotate(13deg) translate(20px,-8px)}
-.hero-postcard:active{scale:.96}
-.hero-mascot:active{filter:drop-shadow(2px 3px 0 #17204430) saturate(1.1)}
-@keyframes postcard-drift{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -13px;rotate:3deg}}
-.ticker-cross{height:154px;position:relative;overflow:hidden;background:var(--pale);isolation:isolate}
+
+
+
+
+
+.hero-postcard.open 
+
+
+50%{translate:0 -13px;rotate:3deg}}
+
+/* portada editorial */
+.hero-editorial{min-height:calc(100svh - 68px);min-height:max(790px,calc(100svh - 68px));padding:clamp(34px,7vw,76px) var(--pad) 28px;background:var(--pale);color:var(--navy);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;overflow:hidden}
+.hero-editorial:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#17204412 1px,transparent 1px);background-size:22px 22px}
+.hero-editorial-copy{position:relative;z-index:3}
+.hero-wordmark{margin:0;font:clamp(104px,25vw,220px)/.76 Bagel;letter-spacing:-.055em;max-width:100%;text-wrap:balance}
+.hero-wordmark span,.hero-wordmark em{display:block;font-style:normal}
+.hero-wordmark em{color:var(--coral);text-align:right;padding-right:2vw}
+.hero-intro{font:clamp(22px,5.4vw,36px)/1.08 Fredoka;margin:24px 0 0;max-width:450px}
+.hero-envelope-wrap{position:relative;z-index:4;width:min(78vw,370px);height:clamp(190px,52vw,280px);margin:-8px auto 0;perspective:1000px}
+.hero-envelope{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(8px 12px 0 #17204420);transform:rotate(-4deg);transition:transform .4s}
+.envelope-shadow,.envelope-back,.envelope-letter,.envelope-front,.envelope-flap{position:absolute;inset:0;border:2px solid var(--navy);border-radius:8px}
+.envelope-shadow{background:var(--navy);transform:translate(8px,10px)}
+.envelope-back{background:var(--yellow)}
+.envelope-letter{inset:8% 10% 12%;background:#fffaf4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transform:translateY(0);transition:transform .65s cubic-bezier(.2,.8,.2,1);z-index:2}
+.envelope-letter b{font:42px Fredoka}
+.envelope-letter strong{font:clamp(28px,7vw,42px)/.9 Bagel;text-align:center;color:var(--navy)}
+.envelope-letter small{font:13px Fredoka}
+.envelope-front{background:var(--pink);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:3}
+.envelope-flap{background:#f7c4ce;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .65s cubic-bezier(.2,.8,.2,1);z-index:4}
+.hero-envelope.open .envelope-flap{transform:rotateX(180deg);z-index:1}
+.hero-envelope.open .envelope-letter{transform:translateY(-28%)}
+.hero-envelope:active{transform:rotate(-2deg) scale(.98)}
+.envelope-note{position:absolute;right:-5%;bottom:-10px;font:14px Bagel;transform:rotate(5deg);color:var(--navy)}
+.hero-editorial 
+.hero-editorial 
+.hero-editorial .pill-cta{background:var(--pink);color:var(--navy);font:24px Bagel;min-height:68px}
+.hero-side-note{display:none}
+@media(min-width:760px){
+ .hero-editorial{min-height:790px;padding:60px 7vw 45px;display:grid;grid-template-columns:1.05fr .95fr;grid-template-rows:1fr auto;column-gap:4vw;align-items:center}
+ .hero-editorial-copy{grid-column:1;grid-row:1;align-self:center}
+ .hero-wordmark{font-size:clamp(180px,20vw,290px)}
+ .hero-wordmark em{text-align:left;margin-left:8vw}
+ .hero-intro{font-size:32px;margin-left:8vw}
+ .hero-envelope-wrap{grid-column:2;grid-row:1;width:min(38vw,470px);height:330px;margin:0 auto}
+ .hero-editorial 
+ .hero-editorial 
+ .hero-side-note{display:block;position:absolute;right:3%;top:48%;writing-mode:vertical-rl;font:14px Bagel;letter-spacing:.08em}
+}
+@media(max-width:390px){.hero-wordmark{font-size:23vw}.hero-envelope-wrap{width:74vw;height:190px}.hero-editorial }
+\n.ticker-cross{height:154px;position:relative;overflow:hidden;background:var(--pale);isolation:isolate}
 .ticker{position:absolute;left:-8%;width:116%;overflow:hidden;white-space:nowrap;border-block:2px solid var(--ink);padding:10px 0;box-shadow:0 5px 0 #17204418}
 .ticker-one{top:29px;background:var(--pink);transform:rotate(5deg);z-index:2}
 .ticker-two{top:75px;background:var(--blue);transform:rotate(-5deg);z-index:1}
@@ -121,20 +160,20 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 .reveal.visible{opacity:1;transform:none}
 @keyframes marquee{to{transform:translateX(-50%)}}
 @keyframes marquee-reverse{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-@keyframes float{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-15px) rotate(-3deg)}}
-@keyframes stamp{0%,100%{transform:rotate(11deg)}50%{transform:rotate(17deg)}}
-@keyframes plane{0%,100%{transform:translate(0) rotate(-22deg)}50%{transform:translate(20px,-12px) rotate(-5deg)}}
+50%{transform:translateY(-15px) rotate(-3deg)}}
+50%{transform:rotate(17deg)}}
+50%{transform:translate(20px,-12px) rotate(-5deg)}}
 @keyframes heart{0%,100%{transform:scale(1) rotate(13deg)}50%{transform:scale(1.2) rotate(-2deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(min-width:760px){
  .header{height:78px;padding-inline:4vw}.logo{width:145px;height:52px}
- .hero{min-height:780px;padding:75px 6vw 48px}
- .hero h1{font-size:clamp(160px,19vw,270px);max-width:1120px;margin-top:55px}
- .hero-mascot{width:min(38vw,440px);right:8%;top:22%}
- .stamp{width:112px;height:112px;right:17%;top:15%;font-size:23px}
- .hero-postcard{width:178px;height:232px;left:8%;top:55%}
- .hero-bottom{flex-direction:row;align-items:center;justify-content:space-between;padding-top:320px}
- .hero-bottom p{font-size:23px}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  .hero-bottom .pill-cta{max-width:460px}
  .section{padding:110px 7vw}
  .ticker-cross{height:178px}
@@ -154,9 +193,9 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 }
 @media(max-width:370px){
  .logo{width:96px}.nav-cta{font-size:13px;padding-inline:11px}
- .hero h1{font-size:20vw;margin-top:44px}.hero-postcard{width:112px;height:150px;top:61%}.postcard-front strong{font-size:18px}
- .hero-mascot{width:47vw;top:30%}
- .stamp{width:65px;height:65px;font-size:14px;right:5%}
+ 
+ 
+ 
  .big-title{font-size:55px}
  .palette-card{min-height:170px;padding:12px}
 }
@@ -176,24 +215,28 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 </header>
 <a class="sticky-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>hacer el cuestionario</span><b>↗</b></a>
 <main id="inicio">
-<section class="hero">
- <div class="hero-top">
-  <span class="eyebrow reveal">un proyecto que empieza contigo</span>
-  <h1 class="reveal">haz que <span>llegue.</span></h1>
+<section class="hero hero-editorial">
+ <div class="hero-editorial-copy">
+  <h1 class="hero-wordmark reveal"><span>hola,</span><em>málaga.</em></h1>
+  <p class="hero-intro reveal">algo bonito está por llegar.</p>
  </div>
- <img class="hero-mascot" src="mascota-postella.png" alt="mascota de postella">
- <div class="stamp">hecho<br>para ti</div>
- <button class="hero-postcard" id="heroPostcard" type="button" aria-label="descubre un mensaje de postella">
-  <span class="postcard-back"></span><span class="postcard-front"><b>💌</b><strong>algo bonito<br>está por llegar.</strong><small>con cariño, postella</small></span>
- </button>
+ <div class="hero-envelope-wrap reveal">
+  <button class="hero-envelope" id="heroEnvelope" type="button" aria-label="abrir el sobre de postella">
+   <span class="envelope-shadow"></span><span class="envelope-back"></span>
+   <span class="envelope-letter"><b>💌</b><strong>queremos<br>conocerte.</strong><small>participa en el cuestionario</small></span>
+   <span class="envelope-front"></span><span class="envelope-flap"></span>
+  </button>
+  <span class="envelope-note">un mensaje de postella</span>
+ </div>
  <div class="hero-bottom reveal">
-  <p>queremos conocer tus ideas para crear algo que te ilusione.</p>
-  <a class="pill-cta first-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>cuéntanos qué te gusta</span><b>↗</b></a>
+  <p>estamos creando postella contigo. queremos saber qué te gustaría recibir.</p>
+  <a class="pill-cta first-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>participa</span><b>↗</b></a>
  </div>
+ <span class="hero-side-note" aria-hidden="true">hecho para llegar</span>
 </section>
-<div class="ticker-cross" aria-label="cosas bonitas que llegan">
- <div class="ticker ticker-one"><div class="ticker-track"><span>cosas bonitas que llegan <i>✿</i> detalles para guardar <i>✿</i> un mensaje para ti <i>✿</i> </span><span>cosas bonitas que llegan <i>✿</i> detalles para guardar <i>✿</i> un mensaje para ti <i>✿</i> </span></div></div>
- <div class="ticker ticker-two"><div class="ticker-track"><span>haz que llegue <i>♡</i> un detalle inesperado <i>♡</i> palabras bonitas <i>♡</i> </span><span>haz que llegue <i>♡</i> un detalle inesperado <i>♡</i> palabras bonitas <i>♡</i> </span></div></div>
+<div class="ticker-cross" aria-label="mensajes de postella">
+ <div class="ticker ticker-one"><div class="ticker-track"><span>algo bonito está por llegar 💌 participa 💌 hola málaga, te estamos esperando 💌 </span><span>algo bonito está por llegar 💌 participa 💌 hola málaga, te estamos esperando 💌 </span></div></div>
+ <div class="ticker ticker-two"><div class="ticker-track"><span>hola málaga, te estamos esperando 💌 algo bonito está por llegar 💌 participa 💌 </span><span>hola málaga, te estamos esperando 💌 algo bonito está por llegar 💌 participa 💌 </span></div></div>
 </div>
 <section class="section about">
  <span class="floating-heart" aria-hidden="true">💌</span>
@@ -246,6 +289,8 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 <script>
 (()=>{
  const menu=document.getElementById('menu');
+ const heroEnvelope=document.getElementById('heroEnvelope');
+ heroEnvelope.addEventListener('click',()=>heroEnvelope.classList.toggle('open'));
  const heroPostcard=document.getElementById('heroPostcard');
  heroPostcard.addEventListener('click',()=>heroPostcard.classList.toggle('open'));
  menu.addEventListener('click',()=>window.open('https://form.typeform.com/to/PllsCbEP','_blank','noopener'));
