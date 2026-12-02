@@ -48,7 +48,7 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 .stamp{animation:stampDrop .9s .5s cubic-bezier(.2,1.6,.4,1) both, floaty 6s 1.4s ease-in-out infinite}
 .hero-sub{z-index:6}
 .ticker{position:relative;z-index:4}
-.intro h2,.postcards h2,.club h2,.mailbox h2,.faq h2,.final h2{animation:headlineIn .8s both}
+.intro h2,.postcards h2,.club h2,.mailbox h2,.faq h2,.final h2{animation:headlineIn .55s cubic-bezier(.22,.75,.25,1) both}
 .section{isolation:isolate}
 .section:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:radial-gradient(#fff9 1px,transparent 1px);background-size:24px 24px;opacity:.38}
 .product{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
@@ -83,19 +83,19 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 .play-card.flipped{transform:rotateY(180deg) rotate(0);background:var(--blue)}
 .play-card.flipped b,.play-card.flipped span,.play-card.flipped small{transform:rotateY(180deg)}
 .play-card.flipped b{font-size:clamp(18px,3.5vw,27px)}
-.reveal{opacity:0;transform:translateY(45px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.reveal.in-view{opacity:1;transform:none}
+.reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .42s ease-out,transform .48s cubic-bezier(.22,.75,.25,1);will-change:opacity,transform;backface-visibility:hidden}
+.reveal.in-view{opacity:1;transform:translate3d(0,0,0)}
 @keyframes heroIn{from{opacity:0;transform:translateY(70px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes wordPop{0%{transform:scale(.7) rotate(5deg);opacity:0}70%{transform:scale(1.06) rotate(-2deg)}100%{transform:none;opacity:1}}
 @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(7deg)}50%{transform:translateY(-25px) rotate(-3deg)}}
 @keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -17px}}
 @keyframes stampDrop{from{opacity:0;transform:translateY(-100px) rotate(-35deg) scale(.5)}to{opacity:1;transform:rotate(-12deg) scale(1)}}
-@keyframes headlineIn{from{opacity:0;letter-spacing:-.12em}to{opacity:1;letter-spacing:-.055em}}
+@keyframes headlineIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes artBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
 @keyframes planeFly{0%,100%{transform:translate(0,0) rotate(20deg)}50%{transform:translate(-25px,18px) rotate(2deg)}}
 @keyframes heartBeat{0%,100%{transform:scale(1) rotate(-12deg)}50%{transform:scale(1.14) rotate(5deg)}}
 @media(max-width:600px){.hero{min-height:790px}.hero h1{font-size:clamp(82px,21vw,135px)}.hero-mascot{top:21%;right:0;width:48vw}.stamp{top:25%}.envelope{top:56%}.playground{gap:7px;min-height:240px}.play-card{padding:7px;box-shadow:4px 5px var(--ink)}.play-card small{font-size:10px}.mail{height:220px}.mailbox-stage{height:290px}}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;will-change:auto}.intro h2,.postcards h2,.club h2,.mailbox h2,.faq h2,.final h2{animation:none}}
 
 /* interacciones corregidas: capas independientes y estados visibles en móvil */
 .mail{appearance:none;-webkit-appearance:none;padding:0;display:block;position:relative;overflow:visible;background:transparent;border:0;box-shadow:none;transform:none!important;touch-action:manipulation}
