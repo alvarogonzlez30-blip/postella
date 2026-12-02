@@ -118,6 +118,60 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 .play-card.flipped i{display:block;animation:revealMessage .35s both}
 @keyframes revealMessage{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
 @media(max-width:600px){.mail{width:min(78vw,390px);height:220px}.mailbox-stage{height:290px}}
+
+/* la postalera: una pequeña máquina interactiva de postales */
+.mailbox{background:#eeeae7;padding:85px 16px 95px;text-align:center;overflow:hidden}
+.machine-intro h2{font-size:clamp(67px,15vw,150px);margin:0;line-height:.82}
+.machine-intro h2 span{color:var(--red)}
+.machine-intro p{font-size:clamp(18px,3.8vw,25px);max-width:470px;margin:22px auto 28px;line-height:1.15}
+.machine-stage{min-height:500px;display:grid;place-items:center;position:relative;perspective:1000px}
+.postal-machine{position:relative;width:min(78vw,360px);height:430px;background:var(--pink);border:4px solid var(--ink);border-radius:42px 42px 24px 24px;box-shadow:12px 14px 0 var(--ink),inset 0 0 0 8px #ffffff42;transform:rotate(-2deg);transition:transform .35s;z-index:2}
+.postal-machine:before{content:"";position:absolute;inset:12px;border:2px dashed #25201f45;border-radius:32px 32px 15px 15px;pointer-events:none}
+.machine-top{height:65px;margin:17px 18px 10px;background:var(--cream);border:2px solid var(--ink);border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:29px Bagel;box-shadow:4px 4px var(--ink)}
+.machine-top b{font-size:30px;color:var(--red);animation:machineFlower 4s linear infinite}
+.machine-window{position:relative;margin:14px auto 12px;width:78%;height:205px;border:3px solid var(--ink);border-radius:22px;background:var(--sky);overflow:hidden;display:grid;place-items:center;box-shadow:inset 0 0 0 7px #ffffff70}
+.machine-window:before,.machine-window:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:#f6d878;opacity:.9;filter:blur(1px)}
+.machine-window:before{left:-90px;top:-85px}.machine-window:after{right:-95px;bottom:-105px;background:var(--pink)}
+.machine-orbit{position:absolute;border:2px dashed #25201f40;border-radius:50%;width:230px;height:230px;animation:orbit 18s linear infinite}
+.orbit-two{width:180px;height:180px;animation-direction:reverse;animation-duration:12s}
+.machine-preview{position:relative;z-index:2;width:145px;height:165px;background:var(--cream);border:2px solid var(--ink);box-shadow:5px 6px var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transform:rotate(5deg);animation:previewFloat 3s ease-in-out infinite}
+.machine-preview span{font-size:34px}.machine-preview strong{font:23px/.9 Bagel;color:var(--red)}
+.machine-controls{height:48px;display:flex;align-items:center;justify-content:center;gap:18px}
+.machine-slot{width:105px;height:13px;border:2px solid var(--ink);border-radius:20px;background:#302a2a;box-shadow:inset 0 2px 3px #000}
+.machine-light{width:14px;height:14px;border-radius:50%;background:#b4ed9e;border:2px solid var(--ink);box-shadow:0 0 12px #a5e89b;animation:blink 1.5s infinite}
+.machine-output{position:absolute;bottom:-35px;left:50%;transform:translateX(-50%);width:190px;height:72px;background:#d78f9e;border:3px solid var(--ink);border-radius:8px 8px 18px 18px;overflow:visible;z-index:4;box-shadow:5px 6px var(--ink)}
+.machine-output:before{content:"";position:absolute;top:-10px;left:10px;right:10px;height:13px;background:#302a2a;border:2px solid var(--ink);border-radius:20px}
+.output-card{position:absolute;left:14px;right:14px;bottom:15px;height:185px;background:var(--cream);border:2px solid var(--ink);box-shadow:4px 5px var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transform:translateY(120%);opacity:0;transition:transform .75s cubic-bezier(.18,1.3,.4,1),opacity .2s;z-index:-1;padding:10px}
+.output-card span{font-size:30px}.output-card strong{font:25px/.9 Bagel;color:var(--red)}.output-card small{font:12px Fredoka}
+.postal-machine.dispensing .output-card{transform:translateY(0);opacity:1;z-index:3}
+.postal-machine.dispensing{animation:machineShake .55s ease}
+.postal-machine.dispensing .machine-light{background:#ffdf72}
+.machine-base{position:absolute;bottom:-58px;left:20%;right:20%;height:30px;border:2px solid var(--ink);background:var(--brown);border-radius:0 0 12px 12px;display:grid;place-items:center;color:var(--cream);font:11px Bagel;letter-spacing:1px}
+.machine-button{border:3px solid var(--ink);border-radius:40px;background:var(--yellow);padding:17px 27px;box-shadow:6px 7px var(--ink);font:25px Bagel;display:inline-flex;align-items:center;gap:18px;transition:transform .2s,box-shadow .2s;margin-top:12px}
+.machine-button b{font-size:28px;animation:spinStar 5s linear infinite}
+.machine-button:active{transform:translate(5px,6px);box-shadow:1px 1px var(--ink)}
+.machine-hint{font-size:18px;margin:20px auto 0}
+.machine-spark{position:absolute;font-size:43px;color:var(--red);z-index:3;animation:sparkle 2s ease-in-out infinite}
+.spark-a{top:12%;left:10%}.spark-b{top:25%;right:7%;animation-delay:.6s}.spark-c{bottom:15%;left:8%;animation-delay:1s}
+@keyframes machineShake{0%,100%{transform:rotate(-2deg) translateX(0)}20%{transform:rotate(1deg) translateX(-8px)}40%{transform:rotate(-4deg) translateX(7px)}60%{transform:rotate(1deg) translateX(-4px)}80%{transform:rotate(-3deg) translateX(3px)}}
+@keyframes previewFloat{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(-9px) rotate(-4deg)}}
+@keyframes machineFlower{to{transform:rotate(360deg)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes spinStar{to{transform:rotate(360deg)}}
+@keyframes sparkle{0%,100%{transform:scale(.7) rotate(0);opacity:.5}50%{transform:scale(1.25) rotate(30deg);opacity:1}}
+/* Más ritmo visual entre secciones y aparición escalonada */
+.section{background-image:radial-gradient(#ffffff55 1.5px,transparent 1.5px);background-size:27px 27px}
+.product{will-change:transform}
+.product:nth-child(1){animation-delay:.05s}.product:nth-child(2){animation-delay:.15s}.product:nth-child(3){animation-delay:.25s}.product:nth-child(4){animation-delay:.35s}
+.product .art{transition:filter .4s,transform .4s;transform-origin:center}
+.product:hover .art{filter:saturate(1.2);transform:scale(.97) rotate(1deg)}
+.product .art:before{animation:artSun 7s ease-in-out infinite alternate}
+.product .art:after{animation:artFlower 9s linear infinite}
+@keyframes artSun{to{transform:translate(-20px,12px) scale(1.12)}}
+@keyframes artFlower{to{transform:rotate(340deg)}}
+@media(min-width:760px){.machine-stage{min-height:560px}.postal-machine{transform:scale(1.08) rotate(-2deg)}.machine-intro p{margin-bottom:40px}}
+@media(max-width:430px){.machine-stage{min-height:465px}.postal-machine{width:78vw;height:405px}.machine-window{height:185px}.machine-spark{font-size:32px}.machine-output{width:170px}.machine-button{font-size:22px}}
 </style></head>
 <body>
 <header><a class="logo" href="#inicio"><img src="postella-logo.png" alt="postella"></a><div class="navright"><a class="navbtn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener">cuestionario ↗</a><button class="menu" id="menu" aria-label="ir al cuestionario">☰</button></div></header>
@@ -133,15 +187,25 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 <section class="section postcards"><h2 class="fat">un mundo<br>de pequeños<br>detalles.</h2><div class="cards">
 <article class="product"><div class="art"><b>hola,<br>málaga.</b></div><h3>postales ilustradas</h3></article>
 <article class="product"><div class="art"><b>papel<br>para ti.</b></div><h3>papelería creativa</h3></article>
-<article class="product"><div class="art"><b>para<br>los tuyos.</b></div><h3>pequeños regalos</h3></article>
+<article class="product"><div class="art"><b>para<br>las tuyas.</b></div><h3>pequeños regalos</h3></article>
 <article class="product"><div class="art"><b>hecho<br>con amor.</b></div><h3>detalles especiales</h3></article>
 </div></section>
 <section class="section club"><h2 class="fat">que no se<br>pierda la <span>magia.</span></h2><p>queremos recuperar la ilusión de enviar y recibir algo bonito. ¿nos ayudas a imaginarlo?</p><a class="big-btn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>¡claro que sí!</span><b>↗</b></a></section>
-<section class="section mailbox"><h2 class="fat">tienes una<br><span>carta.</span></h2><div class="mailbox-stage"><button class="mail" id="mail" type="button" aria-expanded="false" aria-label="abrir la carta">
-<span class="mail-back"></span>
-<span class="mail-letter"><span class="letter-emoji">💌</span><strong>hola, persona bonita.</strong><small>hay cosas que merecen llegar en papel.</small></span>
-<span class="mail-front"></span><span class="mail-flap"></span>
-</button></div><p>toca el sobre para abrirlo 💌</p></section>
+<section class="section mailbox" id="postalera">
+<div class="machine-intro"><h2 class="fat">una postal<br><span>recién salida.</span></h2><p>hemos preparado algo bonito. pulsa y deja que postella elija por ti.</p></div>
+<div class="machine-stage">
+<div class="machine-spark spark-a">✦</div><div class="machine-spark spark-b">✳</div><div class="machine-spark spark-c">✦</div>
+<div class="postal-machine" id="postalMachine">
+<div class="machine-top"><span>postella</span><b>✿</b></div>
+<div class="machine-window"><div class="machine-orbit orbit-one"></div><div class="machine-orbit orbit-two"></div><div class="machine-preview" id="machinePreview"><span>💌</span><strong>un poquito<br>de cariño.</strong></div></div>
+<div class="machine-controls"><div class="machine-slot"><span></span></div><div class="machine-light"></div></div>
+<div class="machine-output"><div class="output-card" id="outputCard"><span>💌</span><strong>que hoy te<br>pasen cosas<br>bonitas.</strong><small>con cariño, postella</small></div></div>
+<div class="machine-base"><span>HECHO PARA TI</span></div>
+</div>
+</div>
+<button class="machine-button" id="makePostcard" type="button"><span>crear mi postal</span><b>✦</b></button>
+<p class="machine-hint" id="machineHint" aria-live="polite">toca el botón y descubre tu mensaje 💌</p>
+</section>
 <section class="section interactive" id="juega">
 <div class="interactive-head"><h2 class="fat">un detalle<br><span>para ti.</span></h2><p>mueve las postales. cada una guarda una pequeña sorpresa.</p></div>
 <div class="playground">
@@ -158,11 +222,28 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 <section class="final"><h2 class="fat">tu opinión<br><span>llega lejos.</span></h2><a class="big-btn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>hacer el cuestionario</span><b>↗</b></a></section>
 </main><footer><img src="postella-logo.png" alt="postella"><b>haz que llegue 💌</b></footer>
 <script>
-const mail=document.getElementById('mail');
-mail.addEventListener('click',()=>{
- const isOpen=mail.classList.toggle('open');
- mail.setAttribute('aria-expanded',String(isOpen));
- mail.setAttribute('aria-label',isOpen?'cerrar la carta':'abrir la carta');
+const postalMessages=[
+ ['que hoy te','pasen cosas','bonitas.','💌'],
+ ['eres un','pedacito de','magia.','✿'],
+ ['ojalá la vida','te sorprenda','bonito.','♡'],
+ ['un abrazo','de esos que','duran mucho.','💗'],
+ ['haz espacio','para todas','tus ideas.','✦'],
+ ['lo bonito','también está','por llegar.','☼']
+];
+let postalIndex=-1;
+const machine=document.getElementById('postalMachine');
+const output=document.getElementById('outputCard');
+const preview=document.getElementById('machinePreview');
+const machineHint=document.getElementById('machineHint');
+document.getElementById('makePostcard').addEventListener('click',()=>{
+ postalIndex=(postalIndex+1)%postalMessages.length;
+ const [a,b,c,emoji]=postalMessages[postalIndex];
+ machine.classList.remove('dispensing');
+ void machine.offsetWidth;
+ output.innerHTML=`<span>${emoji}</span><strong>${a}<br>${b}<br>${c}</strong><small>con cariño, postella</small>`;
+ preview.innerHTML=`<span>${emoji}</span><strong>${a}<br>${b}</strong>`;
+ machine.classList.add('dispensing');
+ machineHint.textContent='¡tu postal acaba de salir! toca otra vez para recibir otra 💌';
 });
 document.querySelectorAll('.play-card').forEach(card=>{
  card.addEventListener('click',()=>{
@@ -170,7 +251,7 @@ document.querySelectorAll('.play-card').forEach(card=>{
   card.setAttribute('aria-pressed',String(flipped));
  });
 });
-const revealTargets=document.querySelectorAll('.section h2,.product,.mailbox-stage,.faq details,.interactive-head,.play-card');
+const revealTargets=document.querySelectorAll('.section h2,.product,.machine-stage,.machine-button,.faq details,.interactive-head,.play-card');
 revealTargets.forEach(el=>el.classList.add('reveal'));
 if('IntersectionObserver' in window){
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}),{threshold:.12});
