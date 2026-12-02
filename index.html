@@ -37,9 +37,14 @@ img{display:block;max-width:100%}
 .pill-cta{width:100%;min-height:62px;padding:13px 20px;border:2px solid var(--ink);border-radius:40px;box-shadow:5px 6px var(--ink);background:var(--pink);display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:20px;transition:transform .2s,box-shadow .2s}
 .pill-cta b{font:30px/1 Bagel}
 .pill-cta:active{transform:translate(4px,4px);box-shadow:1px 2px var(--ink)}
-.ticker{overflow:hidden;background:var(--pink);border-block:2px solid var(--ink);padding:10px 0;white-space:nowrap}
-.ticker-track{display:flex;width:max-content;animation:marquee 24s linear infinite}
-.ticker span{padding:0 12px;font:clamp(28px,6vw,48px)/1 Bagel}
+.ticker-cross{height:154px;position:relative;overflow:hidden;background:var(--pale);isolation:isolate}
+.ticker{position:absolute;left:-8%;width:116%;overflow:hidden;white-space:nowrap;border-block:2px solid var(--ink);padding:10px 0;box-shadow:0 5px 0 #17204418}
+.ticker-one{top:29px;background:var(--pink);transform:rotate(5deg);z-index:2}
+.ticker-two{top:75px;background:var(--blue);transform:rotate(-5deg);z-index:1}
+.ticker-track{display:flex;width:max-content;will-change:transform;animation:marquee 28s linear infinite}
+.ticker-two .ticker-track{animation-name:marquee-reverse;animation-duration:32s}
+.ticker span{padding:0 14px;font:clamp(27px,6vw,48px)/1 Bagel}
+.ticker-cross:hover .ticker-track{animation-play-state:paused}
 .ticker i{font-style:normal;color:var(--cream)}
 .section{position:relative;padding:76px 20px;overflow:hidden}
 .kicker{margin:0 0 15px;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
@@ -105,7 +110,7 @@ img{display:block;max-width:100%}
 body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .reveal.visible{opacity:1;transform:none}
-@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes marquee{to{transform:translateX(-50%)}}\n@keyframes marquee-reverse{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-15px) rotate(-3deg)}}
 @keyframes stamp{0%,100%{transform:rotate(11deg)}50%{transform:rotate(17deg)}}
 @keyframes plane{0%,100%{transform:translate(0) rotate(-22deg)}50%{transform:translate(20px,-12px) rotate(-5deg)}}
@@ -121,7 +126,7 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
  .hero-bottom{flex-direction:row;align-items:center;justify-content:space-between}
  .hero-bottom p{font-size:20px}
  .hero-bottom .pill-cta{max-width:460px}
- .section{padding:110px 7vw}
+ .section{padding:110px 7vw}\n .ticker-cross{height:178px}\n .ticker-one{top:35px}.ticker-two{top:91px}
  .big-title{font-size:clamp(100px,12vw,165px)}
  .about-copy{font-size:24px}
  .surprise-head{flex-direction:row;justify-content:space-between;align-items:end}
@@ -161,41 +166,44 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 <main id="inicio">
 <section class="hero">
  <div class="hero-top">
-  <span class="eyebrow">un proyecto que empieza contigo</span>
-  <h1>haz que <span>llegue.</span></h1>
+  <span class="eyebrow reveal">un proyecto que empieza contigo</span>
+  <h1 class="reveal">haz que <span>llegue.</span></h1>
  </div>
  <img class="hero-mascot" src="mascota-postella.png" alt="mascota de postella">
  <div class="stamp">hecho<br>para ti</div>
  <div class="paper-plane" aria-hidden="true">✉</div>
- <div class="hero-bottom">
+ <div class="hero-bottom reveal">
   <p>queremos conocer tus ideas para crear algo que te ilusione.</p>
   <a class="pill-cta first-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>cuéntanos qué te gusta</span><b>↗</b></a>
  </div>
 </section>
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>cosas bonitas que llegan <i>✿</i> detalles para guardar <i>✿</i> un mensaje para ti <i>✿</i> </span><span>cosas bonitas que llegan <i>✿</i> detalles para guardar <i>✿</i> un mensaje para ti <i>✿</i> </span></div></div>
+<div class="ticker-cross" aria-label="cosas bonitas que llegan">
+ <div class="ticker ticker-one"><div class="ticker-track"><span>cosas bonitas que llegan <i>✿</i> detalles para guardar <i>✿</i> un mensaje para ti <i>✿</i> </span><span>cosas bonitas que llegan <i>✿</i> detalles para guardar <i>✿</i> un mensaje para ti <i>✿</i> </span></div></div>
+ <div class="ticker ticker-two"><div class="ticker-track"><span>haz que llegue <i>♡</i> un detalle inesperado <i>♡</i> palabras bonitas <i>♡</i> </span><span>haz que llegue <i>♡</i> un detalle inesperado <i>♡</i> palabras bonitas <i>♡</i> </span></div></div>
+</div>
 <section class="section about">
  <span class="floating-heart" aria-hidden="true">💌</span>
- <p class="kicker">esto va de ti</p>
- <h2 class="big-title">queremos<br><span class="pink">escucharte.</span></h2>
- <p class="about-copy">estamos dando forma a postella: un lugar para las postales ilustradas, la papelería bonita y esos pequeños regalos que dicen mucho.</p>
- <a class="pill-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>ayúdanos a imaginarlo</span><b>↗</b></a>
+ <p class="kicker reveal">esto va de ti</p>
+ <h2 class="big-title reveal">queremos<br><span class="pink">escucharte.</span></h2>
+ <p class="about-copy reveal reveal-delay-1">estamos dando forma a postella: un lugar para las postales ilustradas, la papelería bonita y esos pequeños regalos que dicen mucho.</p>
+ <a class="pill-cta reveal reveal-delay-2" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>ayúdanos a imaginarlo</span><b>↗</b></a>
 </section>
 <section class="section surprise panel-dots">
- <div class="surprise-head">
+ <div class="surprise-head reveal">
   <div><p class="kicker">una pequeña sorpresa</p><h2 class="big-title">algo bonito<br><span class="pink">para ti.</span></h2></div>
   <p>cada postal guarda un mensaje. toca el botón y descubre el tuyo.</p>
  </div>
- <div class="stack" id="stack">
+ <div class="stack reveal" id="stack">
   <article class="note"><span class="note-symbol">♡</span><strong>que hoy te pasen cosas bonitas.</strong><small>con cariño, postella</small></article>
   <article class="note"><span class="note-symbol">✿</span><strong>eres un pedacito de magia.</strong><small>con cariño, postella</small></article>
   <article class="note"><span class="note-symbol">☼</span><strong>lo bonito también está por llegar.</strong><small>con cariño, postella</small></article>
  </div>
- <button class="pill-cta" id="shuffle" type="button"><span>descubrir otra postal</span><b>↻</b></button>
+ <button class="pill-cta reveal" id="shuffle" type="button"><span>descubrir otra postal</span><b>↻</b></button>
  <p class="surprise-hint" id="surpriseHint" aria-live="polite">una postal diferente cada vez 💌</p>
 </section>
 <section class="section palette-section">
- <p class="kicker">pequeñas cosas, grandes emociones</p>
- <h2 class="big-title">¿qué te gustaría<br><span class="pink">encontrar?</span></h2>
+ <p class="kicker reveal">pequeñas cosas, grandes emociones</p>
+ <h2 class="big-title reveal">¿qué te gustaría<br><span class="pink">encontrar?</span></h2>
  <div class="palette-grid">
   <article class="palette-card reveal"><span class="shape">✉</span><strong>postales<br>ilustradas</strong></article>
   <article class="palette-card reveal"><span class="shape">✿</span><strong>papelería<br>creativa</strong></article>
@@ -205,24 +213,24 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 </section>
 <section class="section questionnaire">
  <span class="asterisk" aria-hidden="true">✦</span>
- <p class="kicker">solo te llevará unos minutos</p>
- <h2 class="big-title">tu opinión<br><span class="pink">lo cambia todo.</span></h2>
- <p>queremos crear postella contigo. responde unas preguntas y ayúdanos a decidir qué merece llegar al buzón.</p>
- <a class="pill-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>vamos al cuestionario</span><b>↗</b></a>
+ <p class="kicker reveal">solo te llevará unos minutos</p>
+ <h2 class="big-title reveal">tu opinión<br><span class="pink">lo cambia todo.</span></h2>
+ <p class="reveal reveal-delay-1">queremos crear postella contigo. responde unas preguntas y ayúdanos a decidir qué merece llegar al buzón.</p>
+ <a class="pill-cta reveal reveal-delay-2" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>vamos al cuestionario</span><b>↗</b></a>
 </section>
 <section class="section faq">
- <p class="kicker">por si te lo estás preguntando</p>
- <h2 class="big-title">preguntas<br><span class="pink">frecuentes.</span></h2>
- <div class="faq-list">
+ <p class="kicker reveal">por si te lo estás preguntando</p>
+ <h2 class="big-title reveal">preguntas<br><span class="pink">frecuentes.</span></h2>
+ <div class="faq-list reveal">
   <details><summary>¿qué es postella?</summary><p>un proyecto creativo alrededor de las postales ilustradas, la papelería y los pequeños regalos.</p></details>
   <details><summary>¿por qué hacéis este cuestionario?</summary><p>queremos conocer tus gustos y saber qué te gustaría encontrar en postella. tus respuestas nos ayudarán a crear una propuesta que tenga sentido para quienes la van a disfrutar.</p></details>
   <details><summary>¿cuánto se tarda?</summary><p>muy poquito. solo necesitamos conocer tu opinión.</p></details>
  </div>
 </section>
 <section class="section final">
- <p class="kicker">haz que llegue</p>
- <h2 class="big-title">la próxima<br>postal empieza<br><span class="pink">contigo.</span></h2>
- <a class="pill-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>responder ahora</span><b>↗</b></a>
+ <p class="kicker reveal">haz que llegue</p>
+ <h2 class="big-title reveal">la próxima<br>postal empieza<br><span class="pink">contigo.</span></h2>
+ <a class="pill-cta reveal reveal-delay-2" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>responder ahora</span><b>↗</b></a>
 </section>
 </main>
 <footer class="footer"><img src="postella-logo.png" alt="postella"><strong>haz que llegue 💌</strong></footer>
