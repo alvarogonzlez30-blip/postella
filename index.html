@@ -305,22 +305,189 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 }
 
 /* titulares con aparición letra a letra y desenfoque suave */
-.letter-reveal .letter{display:inline-block;opacity:0;filter:blur(9px);transform:translate3d(0,16px,0);transition:opacity .62s cubic-bezier(.2,.7,.2,1),filter .72s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1);transition-delay:var(--letter-delay,0ms);will-change:opacity,filter,transform}
+.letter-reveal{line-height:.98!important;overflow:visible!important;padding-block:.10em .14em}
+.letter-reveal .word{display:inline-block;white-space:nowrap;vertical-align:baseline}
+.letter-reveal .letter{display:inline-block;opacity:0;filter:blur(8px);transform:translate3d(0,.10em,0);transition:opacity .55s cubic-bezier(.2,.7,.2,1),filter .62s cubic-bezier(.2,.7,.2,1),transform .62s cubic-bezier(.2,.7,.2,1);transition-delay:var(--letter-delay,0ms);will-change:opacity,filter,transform}
 .letter-reveal.is-visible .letter{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}
-.letter-reveal .letter-space{display:inline-block;width:.27em}
+.letter-reveal .word-gap{display:inline;white-space:pre}
 @media(prefers-reduced-motion:reduce){.letter-reveal .letter{opacity:1;filter:none;transform:none;transition:none;will-change:auto}}
+
+/* POSTELLA — sistema de movimiento y tipografía definitivo */
+@font-face{font-family:Bagel;src:url("BagelFatOne-Regular.ttf") format("truetype");font-display:swap;font-weight:400}
+@font-face{font-family:Fredoka;src:url("Fredoka-Regular.ttf") format("truetype");font-display:swap;font-weight:400}
+:root{--pink:#f2b0be;--sky:#c8e5f5;--cream:#eeeae7;--ink:#25201f;--blue:#8dc6e8;--yellow:#f6d878;--red:#df7180}
+html{scroll-behavior:smooth}
+body{font-family:Fredoka,Arial,sans-serif}
+.fat,.ticker,.art b,.product h3,.faq summary,.mail-label,.mail-letter strong,
+.play-card b,.play-card i,.machine-top,.machine-preview strong,.output-card strong,
+.machine-base,.machine-button,footer b{font-family:Bagel,sans-serif!important;font-weight:400}
+.fat{line-height:1.16!important;letter-spacing:-.035em!important;padding:.15em .035em .22em!important;overflow:visible!important}
+.section{overflow:clip}
+.section h2,.interactive-head h2,.machine-intro h2{
+  line-height:1.16!important;
+  padding:.15em .035em .22em!important;
+  margin-top:0;
+  overflow:visible!important;
+  height:auto!important;max-height:none!important;
+}
+.letter-reveal{line-height:1.16!important;padding:.15em .035em .22em!important;overflow:visible!important;contain:none!important}
+.letter-reveal .word{display:inline-block;white-space:nowrap;vertical-align:baseline;line-height:1.16!important;padding:0!important;overflow:visible!important}
+.letter-reveal .letter{
+ display:inline-block;vertical-align:baseline;line-height:1.16!important;padding:0!important;
+ opacity:0;filter:blur(10px);transform:none!important;
+ transition:opacity .55s cubic-bezier(.2,.7,.2,1),filter .7s cubic-bezier(.2,.7,.2,1)!important;
+ transition-delay:var(--letter-delay,0ms);will-change:opacity,filter
+}
+.letter-reveal.is-visible .letter{opacity:1;filter:blur(0)}
+.brand-word{font-family:Bagel,sans-serif!important;line-height:1.1!important}
+.hero h1{line-height:1.04!important;padding:.15em .04em .22em!important;overflow:visible!important}
+.hero h1 span{line-height:1.04!important}
+.hero h1 em{line-height:1.12!important}
+.intro h2,.postcards h2,.club h2,.mailbox h2,.faq h2,.final h2{line-height:1.16!important}
+.play-card{border-radius:18px;box-shadow:8px 9px var(--ink);border-width:2px}
+.play-card.pc-one{background:var(--pink)}
+.play-card.pc-two{background:var(--sky)}
+.play-card.pc-three{background:#e8d9cf}
+.play-card.flipped{background:#f6d878!important}
+.play-card i{line-height:1.08!important;overflow-wrap:normal;word-break:normal}
+.play-card b{line-height:1.05!important}
+.machine-intro h2{line-height:1.16!important}
+.output-card strong,.machine-preview strong{line-height:1.08!important}
+.product,.play-card,.postal-machine{will-change:transform}
+.reveal{will-change:opacity,transform}
+@media(max-width:699px){
+ .section{padding-left:20px;padding-right:20px}
+ .section h2,.interactive-head h2,.machine-intro h2{font-size:clamp(54px,13.8vw,100px)!important}
+ .club h2{font-size:clamp(54px,13.5vw,100px)!important}
+ .playground{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .play-card{min-height:260px;height:275px;padding:17px 11px}
+ .play-card:nth-child(2){transform:translateY(17px)!important}
+ .play-card:nth-child(3){grid-column:1/-1;width:min(72%,260px)!important;justify-self:center;transform:rotate(-3deg)!important}
+ .play-card b{font-size:clamp(20px,5vw,27px)!important}
+ .play-card i{font-size:clamp(18px,4.4vw,23px)!important}
+ .hero h1{font-size:clamp(78px,19vw,135px)!important}
+ .hero h1 em{font-size:.58em}
+}
+@media(max-width:380px){
+ .section h2,.interactive-head h2,.machine-intro h2{font-size:clamp(49px,13vw,78px)!important}
+ .play-card{height:250px;min-height:250px}
+ .play-card:nth-child(3){width:82%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+ .letter-reveal .letter{opacity:1;filter:none}
+}
+
+/* cartas vivas: una pequeña colección que se mueve como papel real */
+.playground{perspective:1000px}
+.play-card{isolation:isolate;overflow:hidden}
+.play-card:before{content:"";position:absolute;inset:10px;border:1px dashed #25201f55;border-radius:12px;pointer-events:none;z-index:-1}
+.play-card:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#ffffff55;right:-45px;top:-50px;transition:transform .6s}
+.play-card:hover:after{transform:scale(1.7)}
+.play-card span{filter:drop-shadow(2px 3px #25201f22);font-size:54px}
+.play-card.flipped{animation:cardFlip .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes cardFlip{0%{transform:rotateY(0) scale(1)}45%{transform:rotateY(85deg) scale(1.04)}100%{transform:rotateY(0) scale(1.03)}}
+.product{transform:rotate(var(--r)) translateY(28px);opacity:0}
+.product.in-view{transform:rotate(var(--r));opacity:1}
+.big-btn{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.hero-mascot{animation:mascotFloat 5.5s ease-in-out infinite}
+.ticker div{animation-duration:32s}
+
+/* EXPERIENCIA QR: mobile-first, el cuestionario es el protagonista */
+header{position:fixed;top:0;left:0;right:0;height:68px;padding:9px 12px;gap:8px;background:#c8e5f5eF;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.logo{width:112px;height:44px;flex:0 0 auto}
+.navright{gap:7px}
+.navbtn{font-size:14px;padding:10px 12px;white-space:nowrap}
+.menu{width:42px;height:42px;flex:0 0 auto}
+.hero{height:auto;min-height:calc(100svh - 68px);max-height:none;padding:100px 20px 100px;justify-content:center;gap:18px;overflow:hidden}
+.hero h1{font-size:clamp(76px,18vw,126px)!important;line-height:1.04!important;text-align:left;margin:0!important;max-width:100%;text-shadow:3px 4px 0 var(--cream),5px 6px 0 var(--ink)}
+.hero h1 span{display:block;line-height:1.04!important}
+.hero h1 em{font-size:.46em!important;letter-spacing:-.025em!important;padding:0!important;line-height:1.12!important}
+.hero-mascot{width:clamp(112px,34vw,175px);right:2%;top:13%;opacity:.94;z-index:1}
+.hero .stamp{width:66px;height:76px;top:17%;left:3%;font-size:17px;opacity:.95}
+.hero .envelope{width:82px;height:55px;top:57%;right:2%;opacity:.85}
+.hero-sub{display:flex;flex-direction:column;align-items:stretch;gap:13px;margin:12px 0 0;z-index:7}
+.hero-sub p{font-size:19px;line-height:1.18;max-width:310px}
+.hero-sub .big-btn{width:100%;max-width:none;min-height:66px;padding:16px 19px;font-size:21px;border-radius:38px;box-shadow:5px 6px var(--ink)}
+.hero-sub .big-btn b{font-size:30px}
+.ticker{padding:10px 0}
+.section{padding:68px 20px}
+.intro{min-height:620px}
+.intro h2{font-size:clamp(64px,15vw,112px)!important}
+.intro p{font-size:20px;line-height:1.25;margin:20px auto 24px}
+.intro .big-btn,.club .big-btn,.final .big-btn{width:100%;max-width:440px;min-height:64px}
+.postcards{padding:70px 20px}
+.postcards h2{font-size:clamp(56px,13.5vw,100px)!important}
+.cards{gap:13px}
+.art{height:clamp(135px,42vw,190px)}
+.product h3{font-size:clamp(19px,5.6vw,27px);line-height:1.05}
+.club{min-height:620px}
+.club h2{font-size:clamp(62px,14vw,112px)!important}
+.club p{font-size:20px;line-height:1.25}
+.mailbox{padding:70px 18px 85px}
+.machine-intro h2{font-size:clamp(58px,14vw,105px)!important}
+.machine-intro p{font-size:19px;line-height:1.2}
+.interactive{padding:70px 20px 90px}
+.interactive-head h2{font-size:clamp(62px,14vw,110px)!important}
+.interactive-head p{font-size:19px;line-height:1.25;margin:16px auto 30px}
+.playground{padding-top:10px}
+.faq{padding:70px 20px}
+.faq h2{font-size:clamp(58px,13vw,100px)!important}
+.faq details{font-size:18px;padding:16px}
+.faq summary{font-size:22px}
+.final{padding:75px 20px 110px}
+.final h2{font-size:clamp(66px,15vw,118px)!important}
+footer{padding:22px 20px}
+footer img{width:105px}
+
+/* llamada a la acción persistente: aparece cuando el botón principal deja de verse */
+.mobile-questionnaire{
+ position:fixed;z-index:50;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ min-height:60px;padding:12px 18px;background:var(--yellow);color:var(--ink);
+ border:2px solid var(--ink);border-radius:40px;box-shadow:5px 6px var(--ink);
+ font:22px Bagel;text-decoration:none;
+ opacity:0;pointer-events:none;transform:translateY(18px) scale(.97);
+ transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.mobile-questionnaire b{font:30px Bagel}
+body.show-mobile-cta .mobile-questionnaire{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+@media(min-width:700px){
+ header{height:82px;padding:14px 4vw}
+ .logo{width:150px;height:54px}
+ .navbtn{font-size:17px;padding:13px 20px}
+ .hero{height:auto;min-height:850px;padding:125px 5vw 45px;justify-content:space-between}
+ .hero h1{font-size:clamp(190px,23vw,340px)!important;max-width:900px;margin:auto 0 0 3vw!important}
+ .hero h1 em{font-size:.58em!important;padding-left:12vw!important}
+ .hero-sub{flex-direction:row;align-items:center;margin:20px 4vw 0}
+ .hero-sub p{font-size:24px;max-width:190px}
+ .hero-sub .big-btn{max-width:480px}
+ .mobile-questionnaire{display:none}
+ .section{padding:100px 5vw}
+ .intro{min-height:760px}
+}
+@media(max-width:370px){
+ header{padding-inline:9px}
+ .logo{width:98px}
+ .navbtn{font-size:12px;padding:9px 9px}
+ .hero{padding-inline:17px}
+ .hero h1{font-size:clamp(68px,17.5vw,90px)!important}
+ .hero-sub .big-btn{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.mobile-questionnaire{transition:none}}
 </style></head>
 <body>
 <header><a class="logo" href="#inicio"><img src="postella-logo.png" alt="postella"></a><div class="navright"><a class="navbtn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener">cuestionario ↗</a><button class="menu" id="menu" aria-label="ir al cuestionario">☰</button></div></header>
+<a class="mobile-questionnaire" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>hacer el cuestionario</span><b>↗</b></a>
 <main id="inicio">
 <section class="hero"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
 <div class="float-card stamp">un sello<br>para ti</div><div class="float-card envelope"></div>
 <img class="hero-mascot" src="mascota-postella.png" alt="mascota de postella">
 <h1 class="fat">haz que <span>llegue.</span><em>💌 postella</em></h1>
-<div class="hero-sub"><p>tenemos algo<br>que preguntarte</p><a class="big-btn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>ayúdanos a crear</span><b>↗</b></a></div>
+<div class="hero-sub"><p>tu opinión puede<br>dar vida a postella</p><a class="big-btn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>hacer el cuestionario</span><b>↗</b></a></div>
 </section>
 <div class="ticker"><div><span>cartas que emocionan <i>✿</i> ideas que llegan <i>✿</i> detalles que se quedan <i>✿</i> </span><span>cartas que emocionan <i>✿</i> ideas que llegan <i>✿</i> detalles que se quedan <i>✿</i> </span></div></div>
-<section class="section intro"><div class="paper-plane">✉</div><h2 class="fat">queremos<br><span>conocerte.</span></h2><p>estamos dando forma a postella y nos encantaría que formaras parte desde el principio.</p><a class="big-btn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>responder al cuestionario</span><b>↗</b></a><div class="flower">💌</div></section>
+<section class="section intro"><div class="paper-plane">✉</div><h2 class="fat">queremos<br><span>conocerte.</span></h2><p>queremos conocer tus gustos para crear una postella que te encante. tu respuesta es el primer paso.</p><a class="big-btn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>hacer el cuestionario</span><b>↗</b></a><div class="flower">💌</div></section>
 <section class="section postcards"><h2 class="fat">un mundo<br>de pequeños<br>detalles.</h2><div class="cards">
 <article class="product"><div class="art"><b>hola,<br>málaga.</b></div><h3>postales ilustradas</h3></article>
 <article class="product"><div class="art"><b>papel<br>para ti.</b></div><h3>papelería creativa</h3></article>
@@ -344,11 +511,11 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 <p class="machine-hint" id="machineHint" aria-live="polite">toca el botón y descubre tu mensaje 💌</p>
 </section>
 <section class="section interactive" id="juega">
-<div class="interactive-head"><h2 class="fat">un detalle<br><span>para ti.</span></h2><p>mueve las postales. cada una guarda una pequeña sorpresa.</p></div>
+<div class="interactive-head"><h2 class="fat">un detalle<br><span>para ti.</span></h2><p>elige una postal. tócala, dale la vuelta y descubre lo que guarda.</p></div>
 <div class="playground">
-<button class="play-card pc-one" type="button" aria-pressed="false"><span>✿</span><b>que tengas<br>un día bonito</b><small>toca para descubrir</small><i>porque sí, porque te lo mereces. 💌</i></button>
-<button class="play-card pc-two" type="button" aria-pressed="false"><span>♡</span><b>te mando<br>un abrazo</b><small>toca para descubrir</small><i>de esos que arreglan un poquito el día.</i></button>
-<button class="play-card pc-three" type="button" aria-pressed="false"><span>☼</span><b>hoy puede<br>ser especial</b><small>toca para descubrir</small><i>ojalá hoy te pase algo precioso.</i></button>
+<button class="play-card pc-one" type="button" aria-pressed="false"><span>✿</span><b>un pequeño<br>recordatorio</b><small>toca para descubrir</small><i>porque sí, porque te lo mereces. 💌</i></button>
+<button class="play-card pc-two" type="button" aria-pressed="false"><span>♡</span><b>un abrazo<br>en forma de carta</b><small>toca para descubrir</small><i>de esos que arreglan un poquito el día.</i></button>
+<button class="play-card pc-three" type="button" aria-pressed="false"><span>☼</span><b>algo bonito<br>está por llegar</b><small>toca para descubrir</small><i>ojalá hoy te pase algo precioso.</i></button>
 </div>
 </section>
 <section class="section faq"><h2 class="fat">preguntas<br>frecuentes.</h2>
@@ -389,7 +556,7 @@ document.querySelectorAll('.play-card').forEach(card=>{
  });
 });
 const revealTargets=document.querySelectorAll('.product,.machine-stage,.machine-button,.faq details,.interactive-head,.play-card');
-revealTargets.forEach(el=>el.classList.add('reveal'));
+revealTargets.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*75+'ms'});
 const bigHeadlines=document.querySelectorAll('.section h2');
 bigHeadlines.forEach(heading=>{
  if(heading.dataset.lettersReady)return;
@@ -400,13 +567,21 @@ bigHeadlines.forEach(heading=>{
  let index=0;
  nodes.forEach(node=>{
   const fragment=document.createDocumentFragment();
-  for(const char of node.textContent){
-   if(char===' '||char==='\\n'||char==='\\t'){
-    const space=document.createElement('span');space.className='letter-space';space.setAttribute('aria-hidden','true');space.textContent=' ';fragment.appendChild(space);
+  const parts=node.textContent.split(/(\\s+)/);
+  parts.forEach(part=>{
+   if(!part)return;
+   if(/^\\s+$/.test(part)){
+    const gap=document.createElement('span');gap.className='word-gap';gap.textContent=part;fragment.appendChild(gap);
    }else{
-    const span=document.createElement('span');span.className='letter';span.style.setProperty('--letter-delay',Math.min(index*22,660)+'ms');span.textContent=char;fragment.appendChild(span);index++;
+    const word=document.createElement('span');word.className='word';
+    for(const char of part){
+     const letter=document.createElement('span');letter.className='letter';
+     letter.style.setProperty('--letter-delay',Math.min(index*19,570)+'ms');
+     letter.textContent=char;word.appendChild(letter);index++;
+    }
+    fragment.appendChild(word);
    }
-  }
+  });
   node.parentNode.replaceChild(fragment,node);
  });
  heading.classList.add('letter-reveal');
@@ -421,5 +596,28 @@ if('IntersectionObserver' in window){
  revealTargets.forEach(el=>el.classList.add('in-view'));
  bigHeadlines.forEach(el=>el.classList.add('is-visible'));
 }
+
+// movimiento suave y ligero: solo en dispositivos con puntero preciso
+if(matchMedia('(pointer:fine)').matches){
+ document.querySelectorAll('.big-btn,.machine-button').forEach(btn=>{
+  btn.addEventListener('pointermove',e=>{
+   const r=btn.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   btn.style.transform=`translate3d(${x*5}px,${y*4}px,0)`;
+  });
+  btn.addEventListener('pointerleave',()=>btn.style.transform='');
+ });
+}
+
+
+// En móvil, mantener el cuestionario a un toque cuando el CTA del inicio ya no está visible.
+const firstQuestionnaireCta=document.querySelector('.hero-sub .big-btn');
+const mobileCtaMedia=window.matchMedia('(max-width:699px)');
+if(firstQuestionnaireCta && 'IntersectionObserver' in window){
+ const ctaObserver=new IntersectionObserver(entries=>{
+  document.body.classList.toggle('show-mobile-cta',!entries[0].isIntersecting);
+ },{threshold:0.12});
+ ctaObserver.observe(firstQuestionnaireCta);
+}
+
 document.getElementById('menu').addEventListener('click',()=>window.open('https://form.typeform.com/to/PllsCbEP','_blank','noopener'));
 </script></body></html>
