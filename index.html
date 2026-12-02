@@ -305,9 +305,11 @@ header{position:fixed;backdrop-filter:blur(10px);background:#c8e5f577;height:68p
 }
 
 /* titulares con aparición letra a letra y desenfoque suave */
-.letter-reveal .letter{display:inline-block;opacity:0;filter:blur(9px);transform:translate3d(0,16px,0);transition:opacity .62s cubic-bezier(.2,.7,.2,1),filter .72s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1);transition-delay:var(--letter-delay,0ms);will-change:opacity,filter,transform}
+.letter-reveal{line-height:.98!important;overflow:visible!important;padding-block:.10em .14em}
+.letter-reveal .word{display:inline-block;white-space:nowrap;vertical-align:baseline}
+.letter-reveal .letter{display:inline-block;opacity:0;filter:blur(8px);transform:translate3d(0,.10em,0);transition:opacity .55s cubic-bezier(.2,.7,.2,1),filter .62s cubic-bezier(.2,.7,.2,1),transform .62s cubic-bezier(.2,.7,.2,1);transition-delay:var(--letter-delay,0ms);will-change:opacity,filter,transform}
 .letter-reveal.is-visible .letter{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}
-.letter-reveal .letter-space{display:inline-block;width:.27em}
+.letter-reveal .word-gap{display:inline;white-space:pre}
 @media(prefers-reduced-motion:reduce){.letter-reveal .letter{opacity:1;filter:none;transform:none;transition:none;will-change:auto}}
 </style></head>
 <body>
@@ -400,13 +402,21 @@ bigHeadlines.forEach(heading=>{
  let index=0;
  nodes.forEach(node=>{
   const fragment=document.createDocumentFragment();
-  for(const char of node.textContent){
-   if(char===' '||char==='\\n'||char==='\\t'){
-    const space=document.createElement('span');space.className='letter-space';space.setAttribute('aria-hidden','true');space.textContent=' ';fragment.appendChild(space);
+  const parts=node.textContent.split(/(\\s+)/);
+  parts.forEach(part=>{
+   if(!part)return;
+   if(/^\\s+$/.test(part)){
+    const gap=document.createElement('span');gap.className='word-gap';gap.textContent=part;fragment.appendChild(gap);
    }else{
-    const span=document.createElement('span');span.className='letter';span.style.setProperty('--letter-delay',Math.min(index*22,660)+'ms');span.textContent=char;fragment.appendChild(span);index++;
+    const word=document.createElement('span');word.className='word';
+    for(const char of part){
+     const letter=document.createElement('span');letter.className='letter';
+     letter.style.setProperty('--letter-delay',Math.min(index*19,570)+'ms');
+     letter.textContent=char;word.appendChild(letter);index++;
+    }
+    fragment.appendChild(word);
    }
-  }
+  });
   node.parentNode.replaceChild(fragment,node);
  });
  heading.classList.add('letter-reveal');
