@@ -361,6 +361,31 @@ header{
   backdrop-filter:none!important;
   isolation:isolate;
 }
+
+/* ajuste final de Bagel: compacto, sin cortar ascendentes ni descendentes */
+.letter-reveal{
+  line-height:.94!important;
+  padding:.20em .04em .24em!important;
+  margin-block:0!important;
+  overflow:visible!important;
+  contain:initial!important;
+}
+.letter-reveal .word{
+  line-height:1!important;
+  padding:0!important;
+  vertical-align:baseline;
+  overflow:visible!important;
+}
+.letter-reveal .letter{
+  line-height:1!important;
+  padding:0!important;
+  vertical-align:baseline;
+  overflow:visible!important;
+  transform:translate3d(0,.07em,0);
+}
+.letter-reveal.is-visible .letter{
+  transform:translate3d(0,0,0);
+}
 </style></head>
 <body>
 <header><a class="logo" href="#inicio"><img src="postella-logo.png" alt="postella"></a><div class="navright"><a class="navbtn" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener">cuestionario ↗</a><button class="menu" id="menu" aria-label="ir al cuestionario">☰</button></div></header>
