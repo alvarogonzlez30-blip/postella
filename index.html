@@ -227,7 +227,7 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 }
 
 /* cuestionario integrado de postella */
-.questionnaire{scroll-margin-top:78px}
+.questionnaire{scroll-margin-top:78px;padding-top:clamp(38px,6vw,62px)}
 .survey-intro{max-width:760px;margin:auto;text-align:center}
 .survey-kicker{display:inline-block;background:var(--yellow);border:2px solid var(--ink);border-radius:40px;padding:9px 16px;font:16px Fredoka;transform:rotate(-2deg);margin-bottom:20px}
 .survey-intro>p{font:clamp(18px,4.5vw,23px)/1.35 Fredoka;max-width:540px;margin:20px auto 28px}
@@ -242,7 +242,7 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 .survey-question-wrap h3{font:clamp(30px,7.5vw,54px)/1.02 Bagel;margin:0 0 12px;letter-spacing:-.025em}
 .survey-help{font:16px Fredoka;opacity:.72;margin:0 0 22px;min-height:20px}
 .survey-options{display:grid;grid-template-columns:1fr;gap:10px}
-.survey-option{width:100%;min-height:58px;padding:15px 17px;border:2px solid var(--ink);border-radius:16px;background:#fffaf4;text-align:left;display:flex;align-items:center;gap:13px;font:17px/1.2 Fredoka;box-shadow:3px 4px 0 var(--ink);transition:transform .18s,background .18s,box-shadow .18s}
+.survey-option{width:100%;min-height:58px;padding:15px 17px;border:2px solid var(--ink);border-radius:16px;background:#fffaf4;color:var(--ink);text-align:left;display:flex;align-items:center;gap:13px;font:17px/1.2 Fredoka;box-shadow:3px 4px 0 var(--ink);transition:transform .18s,background .18s,box-shadow .18s}
 .survey-option:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--ink)}
 .survey-option[aria-pressed="true"]{background:var(--yellow);transform:translate(2px,2px);box-shadow:1px 2px 0 var(--ink)}
 .survey-option-mark{width:23px;height:23px;flex:0 0 23px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:14px Fredoka}
@@ -267,11 +267,11 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 <header class="header">
  <a class="logo" href="#inicio" aria-label="postella, inicio"><img src="postella-logo.png" alt="postella"></a>
  <nav class="nav" aria-label="navegación">
-  <a class="nav-cta" href="#questionnaire" target="_blank" rel="noopener">cuestionario ↗</a>
+  <a class="nav-cta" href="#questionnaire">cuestionario ↗</a>
   <button class="menu" id="menu" aria-label="ir al cuestionario">☰</button>
  </nav>
 </header>
-<a class="sticky-cta" href="#questionnaire" target="_blank" rel="noopener"><span>hacer el cuestionario</span><b>↗</b></a>
+<a class="sticky-cta" href="#questionnaire"><span>hacer el cuestionario</span><b>↗</b></a>
 <main id="inicio">
 <section class="hero">
  <div class="hero-top">
@@ -284,41 +284,13 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
   <div class="hero-seal" aria-hidden="true">✿</div>
  </div>
  <div class="hero-bottom reveal">
-  <a class="pill-cta first-cta" href="#questionnaire" target="_blank" rel="noopener"><span>participa</span><b>↗</b></a>
+  <a class="pill-cta first-cta" href="#questionnaire"><span>participa</span><b>↗</b></a>
  </div>
 </section>
 <div class="ticker-cross" aria-label="hola málaga, participa, tú eres postella">
  <div class="ticker ticker-one"><div class="ticker-track"><span>hola málaga 💌 · participa 💌 · tú eres postella 💌 · </span><span>hola málaga 💌 · participa 💌 · tú eres postella 💌 · </span></div></div>
  <div class="ticker ticker-two"><div class="ticker-track"><span>tú eres postella 💌 · hola málaga 💌 · participa 💌 · </span><span>tú eres postella 💌 · hola málaga 💌 · participa 💌 · </span></div></div>
 </div>
-<section class="section about">
- <span class="floating-heart" aria-hidden="true">💌</span>
- <h2 class="big-title reveal">queremos<br><span class="pink">escucharte.</span></h2>
- <p class="about-copy reveal reveal-delay-1">estamos dando forma a postella: un lugar para las postales ilustradas, la papelería bonita y esos pequeños regalos que dicen mucho.</p>
- <a class="pill-cta reveal reveal-delay-2" href="#questionnaire" target="_blank" rel="noopener"><span>ayúdanos a imaginarlo</span><b>↗</b></a>
-</section>
-<section class="section surprise panel-dots">
- <div class="surprise-head reveal">
-  <div><h2 class="big-title">algo bonito<br><span class="pink">para ti.</span></h2></div>
-  <p>cada postal guarda un mensaje. toca el botón y descubre el tuyo.</p>
- </div>
- <div class="stack reveal" id="stack">
-  <article class="note"><span class="note-symbol">♡</span><strong>que hoy te pasen cosas bonitas.</strong><small>con cariño, postella</small></article>
-  <article class="note"><span class="note-symbol">✿</span><strong>eres un pedacito de magia.</strong><small>con cariño, postella</small></article>
-  <article class="note"><span class="note-symbol">☼</span><strong>lo bonito también está por llegar.</strong><small>con cariño, postella</small></article>
- </div>
- <button class="pill-cta reveal" id="shuffle" type="button"><span>descubrir otra postal</span><b>↻</b></button>
- <p class="surprise-hint" id="surpriseHint" aria-live="polite">una postal diferente cada vez 💌</p>
-</section>
-<section class="section palette-section">
- <h2 class="big-title reveal">¿qué te gustaría<br><span class="pink">encontrar?</span></h2>
- <div class="palette-grid">
-  <article class="palette-card reveal"><span class="shape">✉</span><strong>postales<br>ilustradas</strong></article>
-  <article class="palette-card reveal"><span class="shape">✿</span><strong>papelería<br>creativa</strong></article>
-  <article class="palette-card reveal"><span class="shape">♡</span><strong>pequeños<br>regalos</strong></article>
-  <article class="palette-card reveal"><span class="shape">✦</span><strong>detalles<br>especiales</strong></article>
- </div>
-</section>
 <section class="section questionnaire" id="questionnaire">
  <div class="survey-intro" id="surveyIntro">
   <span class="survey-kicker">💌 el cuestionario de postella</span>
@@ -345,6 +317,35 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
   <p>tu opinión ya forma parte de postella. algo bonito está por llegar.</p>
  </div>
 </section>
+<section class="section about">
+ <span class="floating-heart" aria-hidden="true">💌</span>
+ <h2 class="big-title reveal">queremos<br><span class="pink">escucharte.</span></h2>
+ <p class="about-copy reveal reveal-delay-1">estamos dando forma a postella: un lugar para las postales ilustradas, la papelería bonita y esos pequeños regalos que dicen mucho.</p>
+ <a class="pill-cta reveal reveal-delay-2" href="#questionnaire"><span>ayúdanos a imaginarlo</span><b>↗</b></a>
+</section>
+<section class="section surprise panel-dots">
+ <div class="surprise-head reveal">
+  <div><h2 class="big-title">algo bonito<br><span class="pink">para ti.</span></h2></div>
+  <p>cada postal guarda un mensaje. toca el botón y descubre el tuyo.</p>
+ </div>
+ <div class="stack reveal" id="stack">
+  <article class="note"><span class="note-symbol">♡</span><strong>que hoy te pasen cosas bonitas.</strong><small>con cariño, postella</small></article>
+  <article class="note"><span class="note-symbol">✿</span><strong>eres un pedacito de magia.</strong><small>con cariño, postella</small></article>
+  <article class="note"><span class="note-symbol">☼</span><strong>lo bonito también está por llegar.</strong><small>con cariño, postella</small></article>
+ </div>
+ <button class="pill-cta reveal" id="shuffle" type="button"><span>descubrir otra postal</span><b>↻</b></button>
+ <p class="surprise-hint" id="surpriseHint" aria-live="polite">una postal diferente cada vez 💌</p>
+</section>
+<section class="section palette-section">
+ <h2 class="big-title reveal">¿qué te gustaría<br><span class="pink">encontrar?</span></h2>
+ <div class="palette-grid">
+  <article class="palette-card reveal"><span class="shape">✉</span><strong>postales<br>ilustradas</strong></article>
+  <article class="palette-card reveal"><span class="shape">✿</span><strong>papelería<br>creativa</strong></article>
+  <article class="palette-card reveal"><span class="shape">♡</span><strong>pequeños<br>regalos</strong></article>
+  <article class="palette-card reveal"><span class="shape">✦</span><strong>detalles<br>especiales</strong></article>
+ </div>
+</section>
+
 <section class="section faq">
  <h2 class="big-title reveal">preguntas<br><span class="pink">frecuentes.</span></h2>
  <div class="faq-list reveal">
@@ -355,7 +356,7 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 </section>
 <section class="section final">
  <h2 class="big-title reveal">la próxima<br>postal empieza<br><span class="pink">contigo.</span></h2>
- <a class="pill-cta reveal reveal-delay-2" href="#questionnaire" target="_blank" rel="noopener"><span>responder ahora</span><b>↗</b></a>
+ <a class="pill-cta reveal reveal-delay-2" href="#questionnaire"><span>responder ahora</span><b>↗</b></a>
 </section>
 </main>
 <footer class="footer"><img src="postella-logo.png" alt="postella"><strong>haz que llegue 💌</strong></footer>
