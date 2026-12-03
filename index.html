@@ -225,17 +225,53 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .reveal{opacity:1;transform:none}
 }
+
+/* cuestionario integrado de postella */
+.questionnaire{scroll-margin-top:78px}
+.survey-intro{max-width:760px;margin:auto;text-align:center}
+.survey-kicker{display:inline-block;background:var(--yellow);border:2px solid var(--ink);border-radius:40px;padding:9px 16px;font:16px Fredoka;transform:rotate(-2deg);margin-bottom:20px}
+.survey-intro>p{font:clamp(18px,4.5vw,23px)/1.35 Fredoka;max-width:540px;margin:20px auto 28px}
+.survey-start{margin:0 auto 12px;max-width:440px}
+.survey-intro>small{display:block;font:14px Fredoka;opacity:.7}
+.survey-app{max-width:760px;margin:0 auto;text-align:left}
+.survey-topline{display:flex;justify-content:space-between;gap:14px;align-items:center;font:15px Fredoka;margin-bottom:12px}
+#surveyCount{font-variant-numeric:tabular-nums;white-space:nowrap}
+.survey-progress{height:9px;background:#17204420;border-radius:20px;overflow:hidden;margin-bottom:clamp(28px,7vw,54px)}
+.survey-progress span{display:block;width:6.666%;height:100%;background:var(--coral);border-radius:20px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.survey-question-wrap{animation:survey-in .38s cubic-bezier(.2,.8,.2,1) both}
+.survey-question-wrap h3{font:clamp(30px,7.5vw,54px)/1.02 Bagel;margin:0 0 12px;letter-spacing:-.025em}
+.survey-help{font:16px Fredoka;opacity:.72;margin:0 0 22px;min-height:20px}
+.survey-options{display:grid;grid-template-columns:1fr;gap:10px}
+.survey-option{width:100%;min-height:58px;padding:15px 17px;border:2px solid var(--ink);border-radius:16px;background:#fffaf4;text-align:left;display:flex;align-items:center;gap:13px;font:17px/1.2 Fredoka;box-shadow:3px 4px 0 var(--ink);transition:transform .18s,background .18s,box-shadow .18s}
+.survey-option:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--ink)}
+.survey-option[aria-pressed="true"]{background:var(--yellow);transform:translate(2px,2px);box-shadow:1px 2px 0 var(--ink)}
+.survey-option-mark{width:23px;height:23px;flex:0 0 23px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:14px Fredoka}
+.survey-option[aria-pressed="true"] .survey-option-mark{background:var(--pink)}
+.survey-option[data-type="multi"] .survey-option-mark{border-radius:6px}
+.survey-controls{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.survey-back,.survey-next{min-height:54px;padding:0 22px;border:2px solid var(--ink);border-radius:40px;font:18px Bagel}
+.survey-back{background:transparent}
+.survey-next{background:var(--pink);box-shadow:3px 4px var(--ink);margin-left:auto}
+.survey-back:disabled{opacity:.3;cursor:not-allowed}
+.survey-error{min-height:20px;color:#a52f4b;font:15px Fredoka;margin:12px 0 0}
+.survey-done{text-align:center;max-width:600px;margin:auto;animation:survey-in .5s both}
+.survey-done-icon{font-size:64px}
+.survey-done h3{font:clamp(42px,10vw,70px)/.95 Bagel;margin:16px 0}
+.survey-done p{font:21px/1.3 Fredoka}
+@keyframes survey-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:650px){.survey-options{grid-template-columns:1fr 1fr}.survey-option{min-height:70px}.survey-option:last-child:nth-child(odd){grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.survey-question-wrap,.survey-done{animation:none}.survey-progress,.survey-option{transition:none}}
 </style>
 </head>
 <body>
 <header class="header">
  <a class="logo" href="#inicio" aria-label="postella, inicio"><img src="postella-logo.png" alt="postella"></a>
  <nav class="nav" aria-label="navegación">
-  <a class="nav-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener">cuestionario ↗</a>
+  <a class="nav-cta" href="#questionnaire" target="_blank" rel="noopener">cuestionario ↗</a>
   <button class="menu" id="menu" aria-label="ir al cuestionario">☰</button>
  </nav>
 </header>
-<a class="sticky-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>hacer el cuestionario</span><b>↗</b></a>
+<a class="sticky-cta" href="#questionnaire" target="_blank" rel="noopener"><span>hacer el cuestionario</span><b>↗</b></a>
 <main id="inicio">
 <section class="hero">
  <div class="hero-top">
@@ -248,7 +284,7 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
   <div class="hero-seal" aria-hidden="true">✿</div>
  </div>
  <div class="hero-bottom reveal">
-  <a class="pill-cta first-cta" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>participa</span><b>↗</b></a>
+  <a class="pill-cta first-cta" href="#questionnaire" target="_blank" rel="noopener"><span>participa</span><b>↗</b></a>
  </div>
 </section>
 <div class="ticker-cross" aria-label="hola málaga, participa, tú eres postella">
@@ -259,7 +295,7 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
  <span class="floating-heart" aria-hidden="true">💌</span>
  <h2 class="big-title reveal">queremos<br><span class="pink">escucharte.</span></h2>
  <p class="about-copy reveal reveal-delay-1">estamos dando forma a postella: un lugar para las postales ilustradas, la papelería bonita y esos pequeños regalos que dicen mucho.</p>
- <a class="pill-cta reveal reveal-delay-2" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>ayúdanos a imaginarlo</span><b>↗</b></a>
+ <a class="pill-cta reveal reveal-delay-2" href="#questionnaire" target="_blank" rel="noopener"><span>ayúdanos a imaginarlo</span><b>↗</b></a>
 </section>
 <section class="section surprise panel-dots">
  <div class="surprise-head reveal">
@@ -283,11 +319,31 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
   <article class="palette-card reveal"><span class="shape">✦</span><strong>detalles<br>especiales</strong></article>
  </div>
 </section>
-<section class="section questionnaire">
- <span class="asterisk" aria-hidden="true">✦</span>
- <h2 class="big-title reveal">tu opinión<br><span class="pink">lo cambia todo.</span></h2>
- <p class="reveal reveal-delay-1">queremos crear postella contigo. responde unas preguntas y ayúdanos a decidir qué merece llegar al buzón.</p>
- <a class="pill-cta reveal reveal-delay-2" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>vamos al cuestionario</span><b>↗</b></a>
+<section class="section questionnaire" id="questionnaire">
+ <div class="survey-intro" id="surveyIntro">
+  <span class="survey-kicker">💌 el cuestionario de postella</span>
+  <h2 class="big-title">tu opinión<br><span class="pink">lo cambia todo.</span></h2>
+  <p>queremos conocerte un poquito mejor. responde estas 15 preguntas y ayúdanos a dar forma a postella.</p>
+  <button class="pill-cta survey-start" id="surveyStart" type="button"><span>empezar cuestionario</span><b>↗</b></button>
+  <small>solo te llevará unos minutos</small>
+ </div>
+ <div class="survey-app" id="surveyApp" hidden>
+  <div class="survey-topline"><span id="surveySection">un poquito sobre ti</span><span id="surveyCount">01 / 15</span></div>
+  <div class="survey-progress"><span id="surveyProgress"></span></div>
+  <div class="survey-question-wrap" aria-live="polite">
+   <h3 id="surveyQuestion"></h3><p class="survey-help" id="surveyHelp"></p>
+   <div class="survey-options" id="surveyOptions"></div>
+  </div>
+  <p class="survey-error" id="surveyError" role="alert"></p>
+  <div class="survey-controls">
+   <button class="survey-back" id="surveyBack" type="button">← atrás</button>
+   <button class="survey-next" id="surveyNext" type="button">siguiente ↗</button>
+  </div>
+ </div>
+ <div class="survey-done" id="surveyDone" hidden>
+  <div class="survey-done-icon">💌</div><h3>¡muchísimas gracias!</h3>
+  <p>tu opinión ya forma parte de postella. algo bonito está por llegar.</p>
+ </div>
 </section>
 <section class="section faq">
  <h2 class="big-title reveal">preguntas<br><span class="pink">frecuentes.</span></h2>
@@ -299,14 +355,86 @@ body.show-sticky .sticky-cta{opacity:1;visibility:visible;transform:none}
 </section>
 <section class="section final">
  <h2 class="big-title reveal">la próxima<br>postal empieza<br><span class="pink">contigo.</span></h2>
- <a class="pill-cta reveal reveal-delay-2" href="https://form.typeform.com/to/PllsCbEP" target="_blank" rel="noopener"><span>responder ahora</span><b>↗</b></a>
+ <a class="pill-cta reveal reveal-delay-2" href="#questionnaire" target="_blank" rel="noopener"><span>responder ahora</span><b>↗</b></a>
 </section>
 </main>
 <footer class="footer"><img src="postella-logo.png" alt="postella"><strong>haz que llegue 💌</strong></footer>
 <script>
 (()=>{
  const menu=document.getElementById('menu');
- menu.addEventListener('click',()=>window.open('https://form.typeform.com/to/PllsCbEP','_blank','noopener'));
+ menu.addEventListener('click',()=>document.getElementById('questionnaire').scrollIntoView({behavior:'smooth'}));
+
+ // cuestionario paso a paso
+ const surveyQuestions = [["un poquito sobre ti", "¿En qué rango de edad estás?", ["Menos de 18 años", "Entre 18 y 24 años", "Entre 25 y 30 años", "Entre 31 y 40 años", "Entre 41 y 50 años", "Más de 50 años"], "single"], ["un poquito sobre ti", "¿Dónde vives actualmente?", ["Madrid capital", "Otro municipio de la Comunidad de Madrid", "Andalucía", "Otra comunidad autónoma", "Fuera de España"], "single"], ["un poquito sobre ti", "¿Cómo describirías tu forma de comprar?", ["Suelo comprar solo lo que necesito", "Me gusta darme pequeños caprichos de vez en cuando", "Me dejo llevar cuando algo me llama la atención", "Me encanta descubrir productos originales y diferentes", "Depende del momento y de lo que encuentre"], "single"], ["pequeños detalles, grandes ideas", "¿Qué tipo de cosas te suelen llamar la atención cuando entras en una tienda?", ["Productos originales y diferentes", "Objetos bonitos y decorativos", "Artículos prácticos para el día a día", "Regalos para otras personas", "Productos relacionados con mis aficiones", "Ofertas y productos a buen precio"], "single"], ["pequeños detalles, grandes ideas", "¿Qué te parece más especial a la hora de hacer un regalo?", ["Que sea personalizado", "Que sea original y diferente", "Que tenga un significado especial", "Que sea bonito y esté bien presentado", "Que sea práctico y útil", "Que sea económico"], "single"], ["pequeños detalles, grandes ideas", "¿En qué ocasiones sueles comprar regalos o pequeños detalles?", ["Cumpleaños", "Navidad y otras celebraciones", "San Valentín y aniversarios", "Cuando viajo o vuelvo de algún lugar", "Cuando veo algo que me recuerda a alguien", "No suelo comprar regalos"], "single"], ["pequeños detalles, grandes ideas", "¿Qué tipo de productos te parecen más atractivos?", ["Papelería y material de escritorio", "Accesorios y complementos", "Decoración para el hogar", "Productos ilustrados y artísticos", "Peluches y artículos coleccionables", "Tazas y objetos de cerámica", "Bolsas y tote bags", "Cajas y packs de regalo"], "multi"], ["queremos conocer tus gustos", "¿Qué estilo de diseño te gusta más?", ["Colorido, divertido y desenfadado", "Minimalista y sencillo", "Romántico y de tonos pastel", "Vintage y nostálgico", "Artístico y creativo", "Moderno y atrevido"], "single"], ["queremos conocer tus gustos", "¿Qué importancia tiene para ti que un producto tenga un diseño original?", ["Muchísima, es algo que me hace elegirlo", "Bastante, me gusta que tenga personalidad", "Me da un poco igual si cumple su función", "Ninguna, me fijo más en otros aspectos"], "single"], ["queremos conocer tus gustos", "¿Qué te parece la idea de encontrar en una misma tienda productos ilustrados, papelería creativa y pequeños regalos?", ["Me encanta, me parece una idea muy interesante", "Me parece bien, podría encontrar cosas que me gusten", "No me llama especialmente la atención", "No es una tienda que visitaría"], "single"], ["hablemos de precios", "¿Cuánto estarías dispuesto/a a pagar por un pequeño detalle original para regalar o regalarte?", ["Menos de 5 €", "Entre 5 € y 10 €", "Entre 11 € y 15 €", "Entre 16 € y 25 €", "Más de 25 €"], "single"], ["hablemos de precios", "¿Qué te animaría más a comprar en una tienda de este tipo?", ["Precios asequibles", "Diseños exclusivos y originales", "Packs y promociones especiales", "Productos de edición limitada", "Una presentación y packaging cuidados", "Poder encontrar regalos para diferentes ocasiones"], "single"], ["y ahora… ¡postella!", "¿Dónde te gustaría descubrir o comprar productos de una tienda como esta?", ["En una tienda física", "A través de una página web", "A través de redes sociales", "En mercadillos y ferias creativas", "Me gustan varias de estas opciones"], "single"], ["y ahora… ¡postella!", "¿Qué contenido te llamaría más la atención en las redes sociales de una marca así?", ["Ideas de regalos", "Fotografías y vídeos de sus productos", "Novedades y nuevas colecciones", "Cómo se crean o ilustran los productos", "Vídeos entretenidos y tendencias", "El proceso de preparación de los pedidos"], "single"], ["y ahora… ¡postella!", "Después de conocer esta idea de tienda, ¿te gustaría descubrir POSTELLA?", ["¡Sí, me encantaría!", "Sí, me parece interesante", "Quizás, me gustaría saber más", "No creo que sea para mí"], "single"]];
+ const surveyIntro=document.getElementById('surveyIntro');
+ const surveyApp=document.getElementById('surveyApp');
+ const surveyDone=document.getElementById('surveyDone');
+ const surveyStart=document.getElementById('surveyStart');
+ const surveyQuestion=document.getElementById('surveyQuestion');
+ const surveySection=document.getElementById('surveySection');
+ const surveyCount=document.getElementById('surveyCount');
+ const surveyProgress=document.getElementById('surveyProgress');
+ const surveyHelp=document.getElementById('surveyHelp');
+ const surveyOptions=document.getElementById('surveyOptions');
+ const surveyError=document.getElementById('surveyError');
+ const surveyBack=document.getElementById('surveyBack');
+ const surveyNext=document.getElementById('surveyNext');
+ const answers={};
+ let currentQuestion=0;
+ const SUPABASE_URL='https://jzueqldwjnrvutaqrfis.supabase.co';
+ const SUPABASE_ANON_KEY='sb_publishable_H_sfvp2XVaPmW30rb7ULfg_R_LqpX32';
+
+ function renderSurvey(){
+   const [section,title,options,type]=surveyQuestions[currentQuestion];
+   surveySection.textContent=section;
+   surveyCount.textContent=String(currentQuestion+1).padStart(2,'0')+' / 15';
+   surveyProgress.style.width=((currentQuestion+1)/surveyQuestions.length*100)+'%';
+   surveyQuestion.textContent=title;
+   surveyHelp.textContent=type==='multi'?'puedes elegir hasta 3 opciones.':'elige la opción que mejor te represente.';
+   surveyOptions.innerHTML='';
+   const selected=answers[currentQuestion]||[];
+   options.forEach(option=>{
+     const chosen=selected.includes(option);
+     const button=document.createElement('button');
+     button.type='button';button.className='survey-option';
+     button.dataset.type=type;button.setAttribute('aria-pressed',String(chosen));
+     const mark=document.createElement('span');mark.className='survey-option-mark';mark.textContent=chosen?'✓':'';
+     const label=document.createElement('span');label.textContent=option;
+     button.append(mark,label);
+     button.addEventListener('click',()=>{
+       let next=[...(answers[currentQuestion]||[])];
+       if(type==='single'){next=[option]}
+       else if(next.includes(option)){next=next.filter(x=>x!==option)}
+       else if(next.length<3){next.push(option)}
+       else{surveyError.textContent='puedes seleccionar un máximo de 3 opciones.';return}
+       answers[currentQuestion]=next;surveyError.textContent='';renderSurvey();
+     });
+     surveyOptions.appendChild(button);
+   });
+   surveyBack.disabled=currentQuestion===0;
+   surveyNext.textContent=currentQuestion===surveyQuestions.length-1?'enviar respuestas ↗':'siguiente ↗';
+   surveyError.textContent='';
+ }
+ surveyStart.addEventListener('click',()=>{
+   surveyIntro.hidden=true;surveyApp.hidden=false;currentQuestion=0;renderSurvey();
+   surveyApp.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ surveyBack.addEventListener('click',()=>{if(currentQuestion>0){currentQuestion--;renderSurvey()}});
+ surveyNext.addEventListener('click',async()=>{
+   if(!answers[currentQuestion]||!answers[currentQuestion].length){surveyError.textContent='elige una respuesta para continuar.';return}
+   if(currentQuestion<surveyQuestions.length-1){currentQuestion++;renderSurvey();return}
+   surveyNext.disabled=true;surveyNext.textContent='enviando…';
+   try{
+     if(SUPABASE_URL.startsWith('PEGA_AQUI')||SUPABASE_ANON_KEY.startsWith('PEGA_AQUI'))throw new Error('Falta conectar Supabase. Añade la URL del proyecto y la clave pública en el HTML.');
+     const payload={answers:Object.fromEntries(surveyQuestions.map((q,i)=>[String(i+1),{section:q[0],question:q[1],answer:q[2]&&q[3]==='multi'?(answers[i]||[]):(answers[i]||[])[0]}]))};
+     const response=await fetch(SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/survey_responses',{
+       method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Prefer':'return=minimal'},body:JSON.stringify(payload)
+     });
+     if(!response.ok){const detail=await response.text();throw new Error('No se han podido guardar las respuestas ('+response.status+'). '+detail)}
+     surveyApp.hidden=true;surveyDone.hidden=false;surveyDone.scrollIntoView({behavior:'smooth',block:'center'});
+   }catch(error){surveyError.textContent=error.message||'Ha ocurrido un error. Inténtalo de nuevo.';surveyNext.disabled=false;surveyNext.textContent='volver a intentar ↗'}
+ });
+
  const stack=document.getElementById('stack'),hint=document.getElementById('surpriseHint');
  let turn=0;
  document.getElementById('shuffle').addEventListener('click',()=>{
