@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17151a">
+<title>El asombroso mundo de POSTELLA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+:root{--ink:#17151a;--pink:#f5b0bd;--pink2:#e978a0;--cream:#efeae7;--cafe:#ae8774;--blue:#8bc9ec;--yellow:#f6d46f;--white:#fffdf8;--font:'DM Sans',system-ui,sans-serif;--display:'Archivo Black',Impact,sans-serif;--mono:'Space Mono',monospace}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17151a;color:var(--ink);font-family:var(--font)}
+button{font:inherit;cursor:pointer}
+#player{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#17151a;isolation:isolate}
+#stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(130deg,#f5b0bd,#efeae7 55%,#ae8774);transition:background 1s ease}
+#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 35%,#211a2b35 100%);pointer-events:none;z-index:5}
+#stage:after{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;z-index:20;background:repeating-linear-gradient(0deg,#17151a 0 1px,transparent 1px 4px);mix-blend-mode:multiply}
+.set{position:absolute;inset:0;overflow:hidden}
+.ceiling{position:absolute;left:0;right:0;top:0;height:15%;background:linear-gradient(#25202a,#3a303c);clip-path:polygon(0 0,100% 0,91% 100%,9% 100%)}
+.rig-light{position:absolute;top:3%;width:18%;height:48%;background:linear-gradient(180deg,#fff9,transparent);filter:blur(18px);opacity:.48;transform:rotate(12deg);transform-origin:top;animation:lightSweep 9s ease-in-out infinite alternate}
+.rig-light.l{left:10%}.rig-light.r{right:12%;animation-delay:-4s;transform:rotate(-12deg)}
+@keyframes lightSweep{to{opacity:.18;transform:translateX(7vw) rotate(4deg)}}
+.lightbar{position:absolute;top:8%;left:17%;width:66%;height:7px;border-radius:9px;background:linear-gradient(90deg,transparent,#fff,#f5b0bd,#fff,#8bc9ec,transparent);box-shadow:0 0 20px #fff9}
+.ledwall{position:absolute;left:15%;right:15%;top:13%;height:49%;border:clamp(7px,.9vw,13px) solid #211d27;border-radius:28px;background:#fff9;box-shadow:0 13px 0 #17151a55, inset 0 0 0 2px #fff8;overflow:hidden;transform:perspective(1200px) rotateX(-2deg)}
+.ledwall:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#17151a0b 0 1px,transparent 1px 5px);z-index:3;pointer-events:none}
+.ledwall:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#fff5 50%,transparent 65%);transform:translateX(-120%);animation:screenGlint 8s ease-in-out infinite}
+@keyframes screenGlint{45%,100%{transform:translateX(120%)}}
+.wall-inner{position:absolute;inset:0;padding:clamp(20px,4vw,60px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(8px,1.5vh,20px)}
+.wall-kicker{font:700 clamp(10px,1vw,15px) var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.wall-title{font:normal clamp(38px,6.6vw,94px)/.91 var(--display);letter-spacing:-.055em;max-width:90%;text-wrap:balance}
+.wall-title .accent{color:var(--pink2);text-shadow:2px 3px 0 var(--ink)}
+.wall-detail{font-size:clamp(15px,1.8vw,25px);font-weight:800;max-width:70%;line-height:1.15}
+.wall-metrics{display:flex;gap:clamp(14px,3vw,42px);align-items:flex-end;flex-wrap:wrap}
+.wall-metric{font:normal clamp(34px,5.5vw,75px)/.9 var(--display);letter-spacing:-.06em}
+.wall-metric small{display:block;font:700 clamp(10px,1vw,14px) var(--mono);letter-spacing:.06em;margin-top:8px;opacity:.65}
+.wall-bars{display:flex;align-items:end;gap:7px;height:60px;width:min(36vw,400px)}
+.wall-bars i{display:block;flex:1;background:var(--pink2);border:2px solid var(--ink);border-bottom-width:5px;border-radius:6px 6px 0 0;height:var(--h);animation:bars 1.8s ease-in-out infinite alternate}
+.wall-bars i:nth-child(2n){background:var(--blue);animation-delay:-.5s}.wall-bars i:nth-child(3n){background:var(--yellow);animation-delay:-.9s}
+@keyframes bars{to{height:var(--h2,var(--h))}}
+.wall-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(66%,750px)}
+.wall-chip{background:#fffdf0;border:2px solid var(--ink);border-radius:12px;padding:12px 16px;box-shadow:4px 4px var(--ink)}
+.wall-chip b{display:block;font-size:clamp(14px,1.7vw,22px);line-height:1.05}.wall-chip span{display:block;font-size:clamp(10px,1.1vw,14px);font-weight:700;margin-top:6px;line-height:1.2}
+.wall-stamp{position:absolute;right:5%;bottom:8%;font:normal clamp(20px,3vw,42px) var(--display);color:#fff;-webkit-text-stroke:1px var(--ink);text-shadow:4px 4px var(--ink);transform:rotate(-7deg)}
+.floor{position:absolute;left:-5%;right:-5%;bottom:-1%;height:32%;background:repeating-linear-gradient(90deg,#f6d8de 0 8.5%,#e9b9c5 8.5% 8.8%);clip-path:polygon(11% 0,89% 0,100% 100%,0 100%);border-top:8px solid #25202a}
+.floor:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 30px,#fff8 31px 33px);animation:floorDrift 5s linear infinite}
+@keyframes floorDrift{to{background-position:0 65px}}
+.floor-mark{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);font:700 10px var(--mono);letter-spacing:.35em;color:#9e6d7e}
+.desk{position:absolute;z-index:9;left:24%;right:24%;bottom:12%;height:15%;background:linear-gradient(180deg,#fffdf8 0 16%,#f5b0bd 17% 100%);border:5px solid var(--ink);border-radius:50% 50% 18px 18px/30% 30% 18px 18px;box-shadow:0 12px 0 #17151a55, inset 0 5px 0 #fff;transform:perspective(700px) rotateX(7deg)}
+.desk:before{content:"postella";position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font:normal clamp(22px,3vw,42px) var(--display);letter-spacing:-.05em;color:#fff;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink)}
+.desk:after{content:"";position:absolute;left:10%;right:10%;top:18%;height:3px;background:#fff9}
+.camera{position:absolute;z-index:10;bottom:19%;width:clamp(38px,5vw,70px);height:34px;background:#27232c;border:3px solid #08080b;border-radius:9px;box-shadow:0 5px 0 #0005;animation:camMove 8s ease-in-out infinite}
+.camera:before{content:"";position:absolute;left:35%;top:-18px;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:18px solid #36303c}
+.camera:after{content:"";position:absolute;right:-18px;top:7px;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:18px solid #17151a}
+.camera.left{left:5%}.camera.right{right:5%;animation-delay:-4s}
+@keyframes camMove{50%{transform:translateY(-13px) rotate(3deg)}}
+.topbrand{position:absolute;z-index:35;top:18px;left:22px;display:flex;align-items:center;gap:12px}
+.brand{font:normal 23px var(--display);letter-spacing:-.06em;color:#fff;background:var(--pink2);border:2px solid var(--ink);border-radius:12px;padding:5px 14px;box-shadow:3px 4px var(--ink)}
+.program{font:700 10px var(--mono);letter-spacing:.12em;background:#fffdf0;border:1.5px solid var(--ink);border-radius:30px;padding:8px 13px}
+.onair{position:absolute;right:22px;top:20px;z-index:35;background:#211a2a;color:white;border:1px solid #fff8;border-radius:30px;padding:8px 13px;font:10px var(--mono);letter-spacing:.12em}
+.onair i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff3157;margin-right:8px;animation:pulse 1.3s infinite}
+@keyframes pulse{50%{opacity:.3;box-shadow:0 0 0 5px #ff315733}}
+/* Original SVG presenter rigs */
+.hosts{position:absolute;z-index:12;left:50%;bottom:17%;width:min(66vw,860px);height:57%;transform:translateX(-50%);display:flex;justify-content:center;align-items:end;gap:clamp(8px,4vw,56px);pointer-events:none}
+.host{height:100%;width:42%;position:relative;transform-origin:50% 90%;filter:drop-shadow(4px 7px 0 #17151a35);animation:idle 3.5s ease-in-out infinite}
+.host.eva{animation-delay:-1.7s}
+.host svg{width:100%;height:100%;overflow:visible}
+@keyframes idle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(.6deg)}}
+.host.talking{animation:speakBody .75s ease-in-out infinite}
+@keyframes speakBody{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-3px) rotate(-1deg)}70%{transform:translateY(-5px) rotate(1deg)}}
+.host.reacting{animation:reactBody 1.5s ease-in-out infinite}
+@keyframes reactBody{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-11px) rotate(2deg)}70%{transform:translateY(-2px) rotate(-1deg)}}
+.armL,.armR,.forearmL,.forearmR,.legL,.legR,.headRig,.mouthOpen,.mouthSmile,.eyeLid{transform-box:fill-box}
+.armL,.armR{transform-origin:top center;animation:armIdle 3.3s ease-in-out infinite}
+@keyframes armIdle{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+.host.gesture .armR{animation:gestureArm 1.25s ease-in-out infinite}
+@keyframes gestureArm{0%,100%{transform:rotate(0)}25%,65%{transform:rotate(-48deg)}45%{transform:rotate(-57deg)}}
+.host.wave .armR{animation:waveArm .5s ease-in-out infinite alternate}
+@keyframes waveArm{to{transform:rotate(-64deg)}}
+.legL,.legR{transform-origin:top center;animation:legShift 4s ease-in-out infinite}
+@keyframes legShift{50%{transform:rotate(2deg)}}
+.headRig{transform-origin:50% 90%;animation:headNod 3s ease-in-out infinite}
+@keyframes headNod{0%,100%{transform:rotate(0)}35%{transform:rotate(1.7deg)}70%{transform:rotate(-1deg)}}
+.host.blink .eyeLid{animation:blink .16s linear}
+@keyframes blink{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.mouthOpen{opacity:0}.host.talking .mouthOpen{opacity:1;animation:mouthBeat .22s ease-in-out infinite alternate}
+.host.talking .mouthSmile{opacity:0}
+@keyframes mouthBeat{to{transform:scaleY(.75) translateY(1px)}}
+.host .armRig{transform-origin:top center}
+.speechline{position:absolute;z-index:16;left:50%;top:19%;transform:translateX(-50%);background:#fffdf7;border:2px solid var(--ink);border-radius:16px;padding:9px 16px;box-shadow:4px 4px var(--ink);font-weight:900;font-size:clamp(13px,1.5vw,19px);opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap}
+.speechline.show{opacity:1;transform:translate(-50%,-8px)}
+/* Editorial broadcast elements */
+.info-strap{position:absolute;z-index:22;left:5%;bottom:26%;max-width:54%;background:#fffdf8;border:3px solid var(--ink);border-radius:15px;padding:14px 19px;box-shadow:6px 6px var(--ink);opacity:0;transform:translateX(-35px);transition:.5s}
+.info-strap.show{opacity:1;transform:translateX(0)}
+.strap-label{font:700 10px var(--mono);letter-spacing:.14em;color:#9d6076}
+.strap-title{font:normal clamp(21px,3vw,39px)/.95 var(--display);letter-spacing:-.04em;margin-top:4px}
+.strap-detail{font-size:clamp(12px,1.25vw,16px);font-weight:800;margin-top:6px;line-height:1.2}
+.progress-wrap{position:absolute;z-index:40;left:0;right:0;bottom:50px;height:5px;background:#ffffff55}
+#progress{height:100%;width:0;background:var(--pink2);box-shadow:0 0 10px #e978a0;transition:width .5s linear}
+.controls{position:absolute;z-index:45;bottom:0;left:0;right:0;height:50px;background:#17131ff5;color:white;display:flex;align-items:center;gap:9px;padding:6px 14px}
+.btn{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:900}.btn:hover{background:#ffffff30}.btn.primary{background:var(--pink2);color:#17151a;border:2px solid #fff}
+#time{font:10px var(--mono);white-space:nowrap}#sceneName{font:10px var(--mono);white-space:nowrap;min-width:110px}
+#scrub{flex:1;min-width:30px;accent-color:var(--pink2)}
+.cut{position:absolute;z-index:30;inset:0;background:var(--pink2);transform:translateX(-110%) skewX(-12deg);pointer-events:none}
+.cut.run{animation:cut .72s ease}
+@keyframes cut{0%{transform:translateX(-110%) skewX(-12deg)}45%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(110%) skewX(-12deg)}}
+#introTitle{position:absolute;z-index:18;left:50%;top:26%;transform:translate(-50%,-50%);font:normal clamp(36px,7vw,92px)/.88 var(--display);letter-spacing:-.06em;text-align:center;width:90%;text-shadow:4px 5px 0 #fff9;transition:opacity .4s}
+#introTitle span{color:var(--pink2);-webkit-text-stroke:1px var(--ink);text-shadow:4px 5px 0 var(--ink)}
+#introSub{font:800 clamp(13px,1.8vw,22px) var(--font);letter-spacing:.01em;margin-top:15px;text-shadow:none}
+#sceneTag{position:absolute;z-index:23;top:18%;left:5%;font:700 11px var(--mono);letter-spacing:.15em;text-transform:uppercase;background:#fffdf0;border:1.5px solid var(--ink);padding:8px 12px;border-radius:30px}
+#ambient{position:absolute;inset:0;z-index:1;pointer-events:none}
+@media(max-width:720px){
+ .topbrand{top:10px;left:10px}.brand{font-size:17px}.program{display:none}.onair{top:12px;right:10px;font-size:8px}
+ .ledwall{left:5%;right:5%;top:13%;height:43%;border-radius:17px}.wall-inner{padding:18px}.hosts{width:92vw;height:47%;bottom:15%;gap:0}.host{width:49%}
+ .desk{left:13%;right:13%;bottom:11%;height:11%}.camera{bottom:15%}.camera.right{right:1%}.camera.left{left:1%}
+ .info-strap{left:4%;bottom:25%;max-width:68%;padding:9px 12px}.strap-title{font-size:clamp(18px,4vw,26px)}.strap-detail{font-size:11px}
+ #sceneTag{top:12%;left:5%;font-size:8px}.controls{height:48px;gap:5px;padding:5px}.btn{font-size:10px;padding:7px 8px}#sceneName{display:none}#time{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main id="player">
+ <div id="stage">
+  <div class="set">
+   <div class="ceiling"></div><div class="lightbar"></div><div class="rig-light l"></div><div class="rig-light r"></div>
+   <div class="ledwall"><div class="wall-inner" id="wallContent"></div></div>
+   <div class="floor"></div><div class="floor-mark">POSTELLA · HAZ QUE LLEGUE</div>
+   <div class="camera left"></div><div class="camera right"></div><div class="desk"></div>
+  </div>
+  <div class="topbrand"><div class="brand">postella</div><div class="program">EL ASOMBROSO MUNDO</div></div>
+  <div class="onair"><i></i> EN EMISIÓN</div>
+  <div id="sceneTag">CAPÍTULO ESPECIAL</div>
+  <div id="introTitle">EL ASOMBROSO<br>MUNDO DE <span>POSTELLA</span><div id="introSub">Un pequeño universo de grandes gestos.</div></div>
+  <div class="hosts">
+   <div class="host alvaro" id="hostA">
+    <svg viewBox="0 0 360 560" role="img" aria-label="Personaje animado de Álvaro">
+     <defs>
+      <linearGradient id="skinA" x2="0" y2="1"><stop stop-color="#f4c5a9"/><stop offset="1" stop-color="#d9947b"/></linearGradient>
+      <linearGradient id="shirtA" x2="0" y2="1"><stop stop-color="#29252d"/><stop offset="1" stop-color="#09090d"/></linearGradient>
+     </defs>
+     <g class="legL"><path d="M127 410 Q115 470 105 525 L157 525 Q169 468 174 420Z" fill="#22212a" stroke="#17151a" stroke-width="7"/><path d="M104 515 Q83 520 80 543 Q115 553 164 543 L161 523Z" fill="#fdf9f3" stroke="#17151a" stroke-width="7"/></g>
+     <g class="legR"><path d="M186 414 Q190 474 208 526 L258 526 Q245 466 243 409Z" fill="#22212a" stroke="#17151a" stroke-width="7"/><path d="M207 520 Q196 534 205 547 Q248 555 284 543 Q280 526 256 521Z" fill="#fdf9f3" stroke="#17151a" stroke-width="7"/></g>
+     <path d="M123 245 Q180 220 245 250 L269 425 Q184 455 93 425Z" fill="url(#shirtA)" stroke="#17151a" stroke-width="8"/>
+     <g class="armL"><path d="M117 265 Q83 275 72 334 L51 390 Q48 411 66 416 Q85 419 92 397 L129 330Z" fill="url(#skinA)" stroke="#17151a" stroke-width="8"/><path d="M51 390 Q35 404 48 423 Q66 434 82 416 L72 397Z" fill="url(#skinA)" stroke="#17151a" stroke-width="7"/></g>
+     <g class="armR"><path d="M244 265 Q281 278 288 337 L310 387 Q318 407 300 417 Q281 422 272 398 L236 333Z" fill="url(#skinA)" stroke="#17151a" stroke-width="8"/><path d="M310 387 Q331 395 326 416 Q312 434 293 417 L292 397Z" fill="url(#skinA)" stroke="#17151a" stroke-width="7"/></g>
+     <g class="headRig">
+      <path d="M112 108 Q111 31 182 27 Q259 22 269 105 L258 206 Q245 258 184 265 Q119 257 104 202Z" fill="url(#skinA)" stroke="#17151a" stroke-width="8"/>
+      <!-- hair -->
+      <path d="M106 133 Q80 80 115 45 Q127 8 165 27 Q183 -2 209 23 Q248 5 265 48 Q286 77 264 126 Q245 103 230 82 Q219 104 201 90 Q183 115 164 91 Q146 117 131 103Z" fill="#79533c" stroke="#17151a" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M128 64 Q145 31 164 48 Q178 26 195 45 Q218 28 236 61" fill="none" stroke="#9a7155" stroke-width="10" stroke-linecap="round"/>
+      <!-- ears -->
+      <path d="M106 137 Q75 120 79 158 Q85 184 111 178 M264 137 Q296 120 292 158 Q286 184 260 178" fill="url(#skinA)" stroke="#17151a" stroke-width="7"/>
+      <!-- eyes -->
+      <ellipse cx="151" cy="147" rx="13" ry="18" fill="#fff"/><ellipse cx="220" cy="147" rx="13" ry="18" fill="#fff"/>
+      <ellipse cx="155" cy="151" rx="6" ry="10" fill="#332a26"/><ellipse cx="224" cy="151" rx="6" ry="10" fill="#332a26"/>
+      <g class="eyeLid"><path d="M136 145 Q151 126 166 145 L166 155 Q151 143 136 155Z" fill="#79533c"/></g>
+      <g class="eyeLid"><path d="M205 145 Q220 126 235 145 L235 155 Q220 143 205 155Z" fill="#79533c"/></g>
+      <path d="M136 120 Q151 111 166 120 M205 120 Q220 111 235 120" stroke="#51372d" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M184 151 Q175 177 190 179" fill="none" stroke="#b97663" stroke-width="5" stroke-linecap="round"/>
+      <!-- moustache and mouth -->
+      <path d="M151 194 Q164 181 181 192 Q197 180 215 194 Q203 209 185 202 Q165 211 151 194Z" fill="#624638"/>
+      <path class="mouthSmile" d="M165 218 Q184 232 205 217" fill="none" stroke="#7b3d42" stroke-width="5" stroke-linecap="round"/>
+      <ellipse class="mouthOpen" cx="185" cy="220" rx="14" ry="11" fill="#7b3038" stroke="#17151a" stroke-width="3"/>
+      <path d="M175 223 Q185 229 195 223" stroke="#f4a6a0" stroke-width="3" fill="none"/>
+     </g>
+    </svg>
+   </div>
+   <div class="host eva" id="hostE">
+    <svg viewBox="0 0 360 560" role="img" aria-label="Personaje animado de Eva">
+     <defs><linearGradient id="skinE" x2="0" y2="1"><stop stop-color="#f7d8c8"/><stop offset="1" stop-color="#e4a995"/></linearGradient><linearGradient id="topE" x2="0" y2="1"><stop stop-color="#d9d7d2"/><stop offset="1" stop-color="#a8a6a3"/></linearGradient></defs>
+     <g class="legL"><path d="M120 412 Q114 475 105 526 L157 526 Q169 470 172 420Z" fill="#29252b" stroke="#17151a" stroke-width="8"/><path d="M104 518 Q82 526 82 545 Q124 554 166 543 L162 523Z" fill="#fffdf8" stroke="#17151a" stroke-width="7"/></g>
+     <g class="legR"><path d="M185 415 Q190 476 207 526 L259 526 Q245 470 242 412Z" fill="#29252b" stroke="#17151a" stroke-width="8"/><path d="M206 520 Q195 534 205 547 Q249 554 283 542 Q279 526 256 520Z" fill="#fffdf8" stroke="#17151a" stroke-width="7"/></g>
+     <path d="M120 245 Q180 225 245 249 L268 425 Q180 450 93 425Z" fill="url(#topE)" stroke="#17151a" stroke-width="8"/>
+     <g class="armL"><path d="M118 267 Q83 279 72 337 L50 390 Q47 412 66 417 Q84 419 92 397 L129 330Z" fill="url(#skinE)" stroke="#17151a" stroke-width="8"/></g>
+     <g class="armR"><path d="M244 266 Q280 280 289 337 L311 388 Q318 409 299 418 Q281 421 272 398 L236 332Z" fill="url(#skinE)" stroke="#17151a" stroke-width="8"/></g>
+     <g class="headRig">
+      <!-- long hair silhouette -->
+      <path d="M93 158 Q65 72 115 34 Q166 -6 234 28 Q293 61 276 163 L289 305 Q264 332 245 287 L236 220 L117 220 L105 294 Q76 319 64 286Z" fill="#17151a" stroke="#09090d" stroke-width="8"/>
+      <path d="M111 111 Q105 41 174 31 Q246 24 259 108 L252 205 Q239 258 183 263 Q126 256 111 205Z" fill="url(#skinE)" stroke="#17151a" stroke-width="8"/>
+      <!-- bangs -->
+      <path d="M107 117 Q97 48 145 33 Q157 57 164 82 Q177 50 190 36 Q199 66 205 82 Q223 52 236 50 Q266 83 258 123 Q241 107 230 93 Q213 113 199 95 Q180 120 164 96 Q143 119 130 102Z" fill="#17151a" stroke="#09090d" stroke-width="7" stroke-linejoin="round"/>
+      <!-- ears -->
+      <path d="M108 143 Q79 126 82 159 Q88 184 110 180 M258 143 Q286 128 284 159 Q279 184 258 180" fill="url(#skinE)" stroke="#17151a" stroke-width="6"/>
+      <!-- eyes -->
+      <ellipse cx="150" cy="150" rx="13" ry="17" fill="#fff"/><ellipse cx="219" cy="150" rx="13" ry="17" fill="#fff"/>
+      <ellipse cx="153" cy="153" rx="6" ry="10" fill="#4a3b36"/><ellipse cx="222" cy="153" rx="6" ry="10" fill="#4a3b36"/>
+      <path d="M135 130 Q151 120 166 130 M204 130 Q220 120 235 130" stroke="#17151a" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <!-- glasses -->
+      <rect x="121" y="126" width="60" height="48" rx="9" fill="none" stroke="#17151a" stroke-width="8"/><rect x="190" y="126" width="60" height="48" rx="9" fill="none" stroke="#17151a" stroke-width="8"/><path d="M181 143 Q185 137 190 143" stroke="#17151a" stroke-width="7" fill="none"/>
+      <path d="M182 153 Q173 176 188 179" fill="none" stroke="#c28c7c" stroke-width="5" stroke-linecap="round"/>
+      <path class="mouthSmile" d="M163 214 Q184 225 205 213" fill="none" stroke="#8b5360" stroke-width="5" stroke-linecap="round"/>
+      <ellipse class="mouthOpen" cx="184" cy="216" rx="13" ry="10" fill="#8b354c" stroke="#17151a" stroke-width="3"/>
+     </g>
+    </svg>
+   </div>
+  </div>
+  <div class="speechline" id="speechline">¡Bienvenidos a POSTELLA!</div>
+  <div class="info-strap" id="strap"><div class="strap-label" id="strapLabel"></div><div class="strap-title" id="strapTitle"></div><div class="strap-detail" id="strapDetail"></div></div>
+  <div class="cut" id="cut"></div>
+ </div>
+ <div class="progress-wrap"><div id="progress"></div></div>
+ <div class="controls">
+  <button class="btn" id="prev" aria-label="Escena anterior">◀</button>
+  <button class="btn primary" id="play">▶ REPRODUCIR</button>
+  <span id="sceneName">CABECERA</span>
+  <input id="scrub" type="range" min="0" max="100" value="0" aria-label="Progreso del episodio">
+  <span id="time">00:00 / 04:35</span>
+  <button class="btn" id="sound">♫ SONIDO OFF</button>
+  <button class="btn" id="next">SIGUIENTE ▶</button>
+  <button class="btn" id="full">⛶</button>
+ </div>
+</main>
+<script>
+(()=>{
+const data=[
+{title:"Cabecera",tag:"EL ASOMBROSO MUNDO DE POSTELLA",time:20,bg:["#f5b0bd","#efeae7","#ae8774"],wall:`<div class="wall-kicker">Un pequeño universo de grandes gestos</div><div class="wall-title">EL ASOMBROSO MUNDO DE <span class="accent">POSTELLA</span></div><div class="wall-detail">Eva y Álvaro os dan la bienvenida.</div>`,strap:["BIENVENIDOS","Un mundo hecho de pequeños gestos","Postales, creatividad y emoción."],speaker:"both",pose:"wave",intro:true},
+{title:"La idea",tag:"01 · LA NOTICIA",time:30,bg:["#f5b0bd","#efeae7","#ae8774"],wall:`<div class="wall-kicker">La idea</div><div class="wall-title">HACER QUE <span class="accent">LLEGUE.</span></div><div class="wall-detail">Postales ilustradas originales, papelería creativa y pequeños regalos.</div>`,strap:["LA PROPUESTA","Una marca para volver a conectar","Diseño, ilustración y regalos con personalidad."],speaker:"a",pose:"gesture"},
+{title:"Misión y visión",tag:"02 · LO QUE NOS MUEVE",time:25,bg:["#efeae7","#f5b0bd","#d9b8a8"],wall:`<div class="wall-kicker">Nuestra razón de ser</div><div class="wall-title">DISEÑO CON <span class="accent">EMOCIÓN.</span></div><div class="wall-columns"><div class="wall-chip"><b>MISIÓN</b><span>Acercar diseño e ilustración y dar visibilidad a creadores.</span></div><div class="wall-chip"><b>VISIÓN</b><span>Ser una referencia creativa y crecer desde Madrid.</span></div></div>`,strap:["NUESTROS VALORES","Creatividad · autenticidad · cercanía","Cuidado por los detalles, colaboración y pasión."],speaker:"e",pose:"gesture"},
+{title:"El mercado",tag:"03 · EL MERCADO",time:30,bg:["#8bc9ec","#d5eff8","#f5b0bd"],wall:`<div class="wall-kicker">Análisis del entorno</div><div class="wall-title">UN MERCADO <span class="accent">COMPETITIVO.</span></div><div class="wall-columns"><div class="wall-chip"><b>FORTALEZAS</b><span>Identidad propia y postales originales.</span></div><div class="wall-chip"><b>RETOS</b><span>Marca nueva, recursos iniciales limitados.</span></div><div class="wall-chip"><b>OPORTUNIDADES</b><span>Colaboraciones y canales digitales.</span></div><div class="wall-chip"><b>AMENAZAS</b><span>Grandes plataformas y costes crecientes.</span></div></div>`,strap:["DIFERENCIACIÓN","Colecciones exclusivas y experiencia cuidada","Diversificar proveedores y controlar costes."],speaker:"a",pose:"discuss"},
+{title:"Nuestro público",tag:"04 · ¿PARA QUIÉN?",time:25,bg:["#efeae7","#f5b0bd","#d9b8a8"],wall:`<div class="wall-kicker">Público objetivo</div><div class="wall-metrics"><div class="wall-metric">18–35<small>AÑOS</small></div><div class="wall-metric">MADRID<small>UBICACIÓN PRIORITARIA</small></div></div><div class="wall-detail">Personas interesadas en ilustración, diseño, papelería y regalos originales.</div>`,strap:["CÓMO NOS DESCUBREN","Instagram · Pinterest · TikTok","La encuesta comercial quedó pendiente en el proyecto."],speaker:"e",pose:"listen"},
+{title:"La tienda",tag:"05 · REPORTAJE EN MONCLOA",time:30,bg:["#f5b0bd","#efeae7","#ae8774"],wall:`<div class="wall-kicker">Nuestro espacio</div><div class="wall-title">POSTELLA EN <span class="accent">MADRID.</span></div><div class="wall-metrics"><div class="wall-metric">110 m²<small>SUPERFICIE TOTAL</small></div><div class="wall-metric">2<small>PLANTAS</small></div></div><div class="wall-detail">Calle de Altamirano · Moncloa.</div>`,strap:["DISEÑO COMERCIAL","76 m² de zona comercial","22,5 m lineales de exposición · COS: 29,61 %."],speaker:"both",pose:"present"},
+{title:"Producto y precio",tag:"06 · PRODUCTO Y PRECIO",time:25,bg:["#f5b0bd","#efeae7","#8bc9ec"],wall:`<div class="wall-kicker">Producto estrella · Postal A6</div><div class="wall-metrics"><div class="wall-metric">1,95 €<small>PRECIO DE VENTA</small></div><div class="wall-metric">0,55 €<small>COSTE ESTIMADO</small></div><div class="wall-metric">65,9 %<small>MARGEN BRUTO EJEMPLO</small></div></div>`,strap:["UNA OFERTA CON IDENTIDAD","Postales, papelería y pequeños regalos","El margen indicado no incluye gastos generales."],speaker:"a",pose:"gesture"},
+{title:"Estrategia",tag:"07 · ESTRATEGIA COMERCIAL",time:30,bg:["#d9b9a9","#f5b0bd","#efeae7"],wall:`<div class="wall-kicker">Objetivos del primer año</div><div class="wall-columns"><div class="wall-chip"><b>1.000</b><span>seguidores en 3 meses</span></div><div class="wall-chip"><b>500</b><span>visitas en 3 meses</span></div><div class="wall-chip"><b>1.500</b><span>unidades en 6 meses</span></div><div class="wall-chip"><b>100</b><span>pedidos online en 12 meses</span></div><div class="wall-chip"><b>20 %</b><span>recompra al final del año</span></div><div class="wall-chip"><b>835 €</b><span>presupuesto de comunicación</span></div></div>`,strap:["ESTRATEGIA","Atraer, convertir y fidelizar","Comunicación digital, promociones y relaciones públicas."],speaker:"e",pose:"present"},
+{title:"Las cifras",tag:"08 · LAS CIFRAS",time:30,bg:["#211b2b","#493147","#8e5a72"],wall:`<div class="wall-kicker" style="color:#fff">Previsión comercial anual</div><div class="wall-metrics" style="color:#fff"><div class="wall-metric">3.040<small>UNIDADES PREVISTAS</small></div><div class="wall-metric">20.304 €<small>VENTAS BRUTAS ESTIMADAS</small></div></div><div class="wall-detail" style="color:#fff">Precio medio aproximado: 6,68 € por unidad.</div><div class="wall-bars"><i style="--h:35%;--h2:40%"></i><i style="--h:45%;--h2:60%"></i><i style="--h:40%;--h2:65%"></i><i style="--h:58%;--h2:75%"></i><i style="--h:75%;--h2:95%"></i><i style="--h:100%;--h2:85%"></i></div>`,strap:["UNA PREVISIÓN, NO UN RESULTADO","Pico estacional en Navidad","Cifras estimadas; no son ventas reales ni beneficio neto."],speaker:"a",pose:"listen"},
+{title:"El equipo",tag:"09 · DETRÁS DE LA MARCA",time:20,bg:["#efeae7","#f5b0bd","#ae8774"],wall:`<div class="wall-kicker">Dos perfiles complementarios</div><div class="wall-title">DOS MIRADAS. <span class="accent">UNA IDEA.</span></div><div class="wall-columns"><div class="wall-chip"><b>EVA</b><span>Visual merchandising, atención al cliente y experiencia en tienda.</span></div><div class="wall-chip"><b>ÁLVARO</b><span>Marketing, branding, comunicación digital y posicionamiento.</span></div></div>`,strap:["EL EQUIPO POSTELLA","Diseño y estrategia trabajan juntos","Una marca construida desde dos perspectivas."],speaker:"both",pose:"discuss"},
+{title:"Final",tag:"FIN DEL EPISODIO",time:10,bg:["#f5b0bd","#e978a0","#ae8774"],wall:`<div class="wall-kicker">POSTELLA · HAZ QUE LLEGUE</div><div class="wall-title">NO ES SOLO UNA <span class="accent">POSTAL.</span></div><div class="wall-detail">Es pensar en alguien. Es parar. Es hacer que un pequeño gesto llegue mucho más lejos.</div>`,strap:["HAZ QUE LLEGUE","Gracias por acompañarnos","EL ASOMBROSO MUNDO DE POSTELLA"],speaker:"both",pose:"wave"}
+];
+const total=data.reduce((s,x)=>s+x.time,0);
+const stage=document.querySelector('#stage'),wall=document.querySelector('#wallContent'),strap=document.querySelector('#strap'),strapLabel=document.querySelector('#strapLabel'),strapTitle=document.querySelector('#strapTitle'),strapDetail=document.querySelector('#strapDetail'),tag=document.querySelector('#sceneTag'),intro=document.querySelector('#introTitle'),speech=document.querySelector('#speechline'),hostA=document.querySelector('#hostA'),hostE=document.querySelector('#hostE'),progress=document.querySelector('#progress'),scrub=document.querySelector('#scrub'),time=document.querySelector('#time'),sceneName=document.querySelector('#sceneName'),play=document.querySelector('#play'),sound=document.querySelector('#sound'),cut=document.querySelector('#cut');
+let idx=0,elapsed=0,playing=false,interval=null,musicOn=false,ctx=null,master=null,lipTimer=null,blinkTimer=null;
+const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function mouth(host,open){host.querySelector('.mouthOpen').style.opacity=open?'1':'0';host.querySelector('.mouthSmile').style.opacity=open?'0':'1'}
+function setTalk(host,on){host.classList.toggle('talking',on);mouth(host,on)}
+function animateActors(scene){
+ clearInterval(lipTimer);clearInterval(blinkTimer);
+ hostA.classList.remove('gesture','wave','reacting','talking');hostE.classList.remove('gesture','wave','reacting','talking');
+ mouth(hostA,false);mouth(hostE,false);
+ const mode=scene.pose;
+ if(mode==='wave'){hostA.classList.add('wave');hostE.classList.add('wave')}
+ else if(mode==='gesture'){hostA.classList.add('gesture');hostE.classList.add('reacting')}
+ else if(mode==='discuss'){hostA.classList.add('reacting');hostE.classList.add('gesture')}
+ else if(mode==='present'){hostA.classList.add('gesture');hostE.classList.add('gesture')}
+ else {hostA.classList.add('reacting');hostE.classList.add('reacting')}
+ let speaker=scene.speaker==='a'?hostA:scene.speaker==='e'?hostE:null;
+ if(scene.speaker==='both'){speaker=hostA}
+ if(speaker){
+   let isA=speaker===hostA;
+   lipTimer=setInterval(()=>{
+     const t=(Date.now()/220|0)%2===0;
+     mouth(speaker,t);
+     if(scene.speaker==='both')mouth(hostE,!t);
+   },170);
+ }
+ function blinkOne(h){h.classList.add('blink');setTimeout(()=>h.classList.remove('blink'),170)}
+ blinkTimer=setInterval(()=>{blinkOne(Math.random()>.5?hostA:hostE)},2700);
+}
+function render(n,transition=true){
+ idx=Math.max(0,Math.min(data.length-1,n));const s=data[idx];
+ if(transition){cut.classList.remove('run');void cut.offsetWidth;cut.classList.add('run')}
+ stage.style.background=`linear-gradient(130deg,${s.bg[0]},${s.bg[1]} 55%,${s.bg[2]})`;
+ wall.innerHTML=s.wall;tag.textContent=s.tag;
+ strapLabel.textContent=s.strap[0];strapTitle.textContent=s.strap[1];strapDetail.textContent=s.strap[2];
+ strap.classList.remove('show');setTimeout(()=>strap.classList.add('show'),250);
+ intro.style.opacity=s.intro?'1':'0';
+ sceneName.textContent=s.title.toUpperCase();
+ speech.textContent=s.speaker==='a'?'Álvaro':s.speaker==='e'?'Eva':'Eva & Álvaro';
+ speech.classList.add('show');setTimeout(()=>speech.classList.remove('show'),1900);
+ animateActors(s);update();
+}
+function update(){const now=data.slice(0,idx).reduce((a,s)=>a+s.time,0)+elapsed;progress.style.width=(now/total*100)+'%';scrub.value=Math.round(now/total*100);time.textContent=fmt(now)+' / '+fmt(total)}
+function stop(){playing=false;clearInterval(interval);play.textContent='▶ REPRODUCIR'}
+function start(){if(playing)return;playing=true;play.textContent='Ⅱ PAUSAR';interval=setInterval(()=>{elapsed++;if(elapsed>=data[idx].time){if(idx===data.length-1){stop();return}elapsed=0;render(idx+1)}update()},1000)}
+function go(n){stop();elapsed=0;render(n)}
+document.querySelector('#prev').onclick=()=>go(Math.max(0,idx-1));
+document.querySelector('#next').onclick=()=>go((idx+1)%data.length);
+play.onclick=()=>playing?stop():start();
+scrub.oninput=()=>{let target=+scrub.value/100*total,s=0,n=0;while(n<data.length-1&&s+data[n].time<target){s+=data[n].time;n++}stop();elapsed=Math.max(0,Math.min(data[n].time-1,Math.floor(target-s)));render(n,false);update()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go((idx+1)%data.length)}else if(e.key==='ArrowLeft'){go(Math.max(0,idx-1))}else if(e.key===' '){e.preventDefault();playing?stop():start()}});
+document.querySelector('#full').onclick=()=>{const el=document.querySelector('#player');if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};
+function musicStart(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=ctx||new AC();ctx.resume();master=ctx.createGain();master.gain.value=.035;master.connect(ctx.destination);const notes=[261.63,329.63,392,523.25,392,349.23,293.66,349.23,440,587.33,440,392];let step=0;
+function beat(){if(!musicOn)return;let now=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=notes[step%notes.length];g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.14,now+.03);g.gain.exponentialRampToValueAtTime(.0001,now+.25);o.connect(g);g.connect(master);o.start(now);o.stop(now+.26);if(step%4===0){let b=ctx.createOscillator(),bg=ctx.createGain();b.type='sine';b.frequency.value=110;bg.gain.setValueAtTime(.08,now);bg.gain.exponentialRampToValueAtTime(.0001,now+.16);b.connect(bg);bg.connect(master);b.start(now);b.stop(now+.17)}step++;setTimeout(beat,270)}beat()}
+sound.onclick=()=>{musicOn=!musicOn;sound.textContent=musicOn?'♫ SONIDO ON':'♫ SONIDO OFF';if(musicOn)musicStart();else if(master)master.gain.setTargetAtTime(.0001,ctx.currentTime,.12)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+render(0,false);
+})();
+</script>
+</body></html>
